@@ -1,19 +1,137 @@
-🔐 FACEBOOK LOGIN STATE
-
-এই ফাইলের ভিতরে আপনার Facebook অ্যাকাউন্টের Login State / AppState বসান।
-
-📌 কীভাবে করবেন?
-
-1. প্রথমে আপনার Facebook অ্যাকাউন্টের Login State সংগ্রহ করুন।
-2. সম্পূর্ণ Login State কপি করুন।
-3. এই "account.txt" ফাইলের ভিতরে পেস্ট করুন।
-4. ফাইলটি Save করুন।
-
-⚠️ সতর্কতা:
-
-- এখানে Facebook Login State ছাড়া অন্য কিছু লিখবেন না।
-- আপনার Login State কাউকে শেয়ার করবেন না।
-- এটি আপনার Facebook অ্যাকাউন্টের গোপন তথ্য।
-- ভুল বা মেয়াদোত্তীর্ণ Login State হলে Bot কাজ নাও করতে পারে।
-
-❌ DEMO TEXT — এটি আসল Login State নয়।
+[
+    {
+        "key": "dbln",
+        "value": "%7B%2261596740848586%22%3A%22bcDWMExN%22%7D",
+        "domain": "facebook.com",
+        "path": "/login/device-based/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.390Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "datr",
+        "value": "B9P9aqSeAkfGf_OILc4M3E_-",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "sb",
+        "value": "JtP9aqJb2mJWWi82olO_YOZv",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "locale",
+        "value": "bn_IN",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "pas",
+        "value": "61596740848586%3A5BH9EdeXYk",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "vpd",
+        "value": "v1%3B664x360x2",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "ps_l",
+        "value": "1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "ps_n",
+        "value": "1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "m_pixel_ratio",
+        "value": "2",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "wd",
+        "value": "360x800",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "c_user",
+        "value": "61596740848586",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "xs",
+        "value": "13%3AGnRK0a8wseOG3w%3A2%3A1795120982%3A-1%3A-1",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "oo",
+        "value": "v1%7C3%3A1795120986",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "fbl_st",
+        "value": "101727626%3BT%3A29918683",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    },
+    {
+        "key": "wl_cbv",
+        "value": "v2%3Bclient_version%3A3363%3Btimestamp%3A1795120996",
+        "domain": "facebook.com",
+        "path": "/",
+        "hostOnly": false,
+        "creation": "2026-11-19T20:44:58.411Z",
+        "lastAccessed": "2026-11-19T20:44:58.411Z"
+    }
+]
