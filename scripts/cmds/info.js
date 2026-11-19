@@ -42,8 +42,8 @@ module.exports = {
 
     
     const mediaFiles = [
-      "https://files.catbox.moe/8f2fc5.mp4",
-      "https://files.catbox.moe/3aikdw.mp4"
+      "https://files.catbox.moe/wpen1s.mp4",
+      "https://files.catbox.moe/isyzx3.mp4"
     ];
 
     let attachment;
@@ -87,7 +87,7 @@ module.exports = {
 » 📦 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗦: ${totalCommands}
 » ⏳ 𝗨𝗣𝗧𝗜𝗠𝗘: ${uptimeString}
 ───────────────
-» 🌐 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: https://www.facebook.com/profile.php?id=61591371186179
+» 🌐 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: https://www.facebook.com/profile.php?id=61596102516084
 » 💬 𝗧𝗜𝗞𝗧𝗢𝗞: siyam0132525
 » 📞 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣: siyam0132525`,
       attachment: attachment
