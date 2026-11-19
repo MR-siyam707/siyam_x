@@ -15,8 +15,8 @@ async function safeStream(url) {
 // ================== 🎥/🖼️ MEDIA ROTATION SYSTEM ==================
 // এখানে আপনি ২টি ভিডিও, ২টি পিক, ২টি GIF অথবা ১টি পিক ও ১টি ভিডিও মিক্স করে বসাতে পারবেন
 const mediaLinks = [
-  "https://files.catbox.moe/lyppld.mp4",
-  "https://files.catbox.moe/4cct1h.jpg"
+  "https://files.catbox.moe/wpen1s.mp4",
+  "https://files.catbox.moe/qk2twf.mp4"
 ];
 
 const countFile = path.join(__dirname, "owner_media_count.json");
@@ -58,7 +58,7 @@ module.exports = {
   },
 
   onStart: async function ({ message }) {
-    const ownerFB1 = "https://www.facebook.com/share/14k1GZFVH2T/";
+    const ownerFB1 = "https://www.facebook.com/profile.php?id=61596102516084";
     const ownerFB2 = "https://www.facebook.com/share/14k1GZFVH2T/";
 
     // 🔄 Auto Media Changer (Video/Photo/GIF)
@@ -85,8 +85,6 @@ module.exports = {
 » 📞 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣: https://wa.me/+8801789138157
 » 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 𝟭: ${ownerFB1}
 » 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 𝟮: ${ownerFB2}
-───────────────
-» 📝 আরো দেখতে লিখুন: ,owner2
 ───────────────
 👑 𝗢𝗪𝗡𝗘𝗥 ➜ 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑`
     };
