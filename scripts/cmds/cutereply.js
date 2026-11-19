@@ -34,9 +34,9 @@ const TRIGGERS = [
     words: [
       "siyam",
       "সিয়াম",
-      "@RJ siyam",
+      "@RJ Siyam",
       "হৃদয়",
-      "@পি্ঁচ্চি্ঁ রি্ঁদ্ঁয়্ঁ ত্যা্ঁহ্ঁ"
+      "@dv siyam"
     ],
     text: `𝗢𝗪𝗡𝗘𝗥 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
 ───────────────
@@ -51,7 +51,7 @@ const TRIGGERS = [
 ───────────────
 » 👤 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
 » 📞 +8801608-279461
-» 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: https://www.facebook.com/profile.php?id=61594826054131`,
+» 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: https://www.facebook.com/profile.php?id=61596102516084`,
     images: [
       "https://i.imgur.com/XDj7Lg3.jpeg",
       "https://i.imgur.com/vPTaRaf.jpeg",
@@ -61,7 +61,7 @@ const TRIGGERS = [
   },
   {
     words: [
-      "নিঝুম",
+      "@নিঝুম",
       "@বট",
       "@নি্ঁঝু্ঁম্ঁ রা্ঁতে্ঁর্ঁ প্ঁরী্ঁ"
     ],
@@ -78,7 +78,7 @@ const TRIGGERS = [
 » 👑 𝗢𝗪𝗡𝗘𝗥: 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
 
 » 📞 𝗖𝗢𝗡𝗧𝗔𝗖𝗧:  +8801608279461
-» 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: https://www.facebook.com/profile.php?id=61594826054131`,
+» 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞: https://www.facebook.com/profile.php?id=61596102516084`,
     images: [
       "https://i.imgur.com/rkrXNso.jpeg",
       "https://i.imgur.com/wyNCOKV.gif"
