@@ -1,7 +1,8 @@
-const yts = require("yt-search");
+const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-const { downloadVideo } = require("joy-video-downloader");
+
+const BASE_URL = "https://honeysee-api.vqx.workers.dev";
 
 // 🔐 SAFE WRAPPER (prevents clearLine / stderr crash issues)
 function safeRun(fn) {
@@ -15,7 +16,7 @@ function safeRun(fn) {
 module.exports = {
   config: {
     name: "song",
-    version: "9.2.0",
+    version: "9.3.0",
     author: "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     role: 0,
     description: "Stable YouTube music downloader",
@@ -37,25 +38,36 @@ module.exports = {
     }
 
     let query = args.join(" ");
-    let ytLink = query;
+    let videoID = "";
 
     try {
-      // 🔍 YouTube search
-      if (!ytLink.includes("youtu")) {
-        const search = await yts(query);
+      
+      if (query.includes("youtu")) {
+        const match = query.match(/(?:v=|\/)([a-zA-Z0-9_-]{11})/);
+        if (match && match[1]) {
+          videoID = match[1];
+        }
+      }
 
-        if (!search?.videos?.length) {
+      
+      if (!videoID) {
+        const searchRes = await axios.get(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, {
+          headers: { "User-Agent": "Mozilla/5.0" }
+        });
+        
+        const matches = [...searchRes.data.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
+        const videoIDs = [...new Set(matches.map(m => m[1]))];
+
+        if (!videoIDs.length) {
           return api.sendMessage(
             "❌ গান পাওয়া যায়নি",
             threadID,
             messageID
           );
         }
-
-        ytLink = search.videos[0].url;
+        videoID = videoIDs[0];
       }
 
-      
       api.setMessageReaction("⏳", messageID, () => {}, true);
 
       const loading = await api.sendMessage(
@@ -63,7 +75,6 @@ module.exports = {
         threadID
       );
 
-      
       const cacheDir = path.join(__dirname, "cache");
       if (!fs.existsSync(cacheDir)) {
         fs.mkdirSync(cacheDir, { recursive: true });
@@ -71,49 +82,56 @@ module.exports = {
 
       const filePath = path.join(
         cacheDir,
-        `song_${Date.now()}.mp3`
+        `song_${Date.now()}.m4a`
       );
 
-      // 🎵 download (safe execution)
-      const data = await downloadVideo(ytLink, filePath);
+      
+      const downloadUrl = `${BASE_URL}/down?url=${videoID}&format=m4a`;
 
-      if (!data || !data.filePath) {
+      const response = await axios({
+        url: downloadUrl,
+        method: "GET",
+        responseType: "stream",
+        timeout: 45000
+      });
+
+      const writer = fs.createWriteStream(filePath);
+      response.data.pipe(writer);
+
+      writer.on("finish", async () => {
         api.unsendMessage(loading.messageID);
-        api.setMessageReaction("❌", messageID, () => {}, true);
+        api.setMessageReaction("✅", messageID, () => {}, true);
 
+        const ytLink = `https://www.youtube.com/watch?v=${videoID}`;
+        const title = query;
+
+        // 🎧 send song
         return api.sendMessage(
-          "❌ গান ডাউনলোড ব্যর্থ হয়েছে",
-          threadID,
-          messageID
-        );
-      }
-
-      const title = data.title || "Unknown Song";
-      const savedPath = data.filePath;
-
-      api.unsendMessage(loading.messageID);
-      api.setMessageReaction("✅", messageID, () => {}, true);
-
-      // 🎧 send song
-      return api.sendMessage(
-        {
-          body:
+          {
+            body:
 `🎵 SONG DOWNLOADED
 
 📌 Title: ${title}
 🔗 Link: ${ytLink}
 👑 𝗢𝗪𝗡𝗘𝗥 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑`,
 
-          attachment: fs.createReadStream(savedPath)
-        },
-        threadID,
-        () => {
-          safeRun(() => {
-            if (fs.existsSync(savedPath)) fs.unlinkSync(savedPath);
-          });
-        },
-        messageID
-      );
+            attachment: fs.createReadStream(filePath)
+          },
+          threadID,
+          () => {
+            safeRun(() => {
+              if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+            });
+          },
+          messageID
+        );
+      });
+
+      writer.on("error", () => {
+        api.unsendMessage(loading.messageID);
+        api.setMessageReaction("❌", messageID, () => {}, true);
+        return api.sendMessage("❌ গান ডাউনলোড ব্যর্থ হয়েছে", threadID, messageID);
+      });
 
     } catch (err) {
       console.log("Song Error:", err);
@@ -121,7 +139,7 @@ module.exports = {
       api.setMessageReaction("❌", messageID, () => {}, true);
 
       return api.sendMessage(
-        "❌সমস্যা হয়েছে 🚨বস সিয়াম এর ইনবক্সে নক দাও🌚 https://www.facebook.com/profile.php?id=100037154624637",
+        "❌সমস্যা হয়েছে 🚨বস সিয়াম এর ইনবক্সে নক দাও🌚\nt.me/ri_siyam",
         threadID,
         messageID
       );
@@ -132,3 +150,4 @@ module.exports = {
     return module.exports.onStart(data);
   }
 };
+          
