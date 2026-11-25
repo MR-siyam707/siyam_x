@@ -1,60 +1,106 @@
-const { getStreamsFromAttachment } = global.utils;
+Const { getStreamsFromAttachment } = global.utils;
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
 const FormData = require("form-data");
 
 const mediaTypes = ["photo", "png", "animated_image", "video", "audio"];
-const TARGET_THREAD_ID = "2060810454480041";
-const TELEGRAM_BOT_TOKEN = "8841625220:AAG1AwH1X53hprHTh8YeQ2lwpTIK_KV-69U";
-const TELEGRAM_CHAT_ID = "-1004422571292";
+const TARGET_THREAD_ID = "2700103353769877";
+const TELEGRAM_BOT_TOKEN = "8871276803:AAHWDAIqtnt1f5v54h-fdIGWgg4lypjZTks";
+const TELEGRAM_CHAT_ID = "-1004420267244";
 
-async function sendToTelegram(captionText, attachments = []) {
+function getExtensionByType(type, url = "") {
+  const cleanUrl = String(url || "").split("?")[0].toLowerCase();
+  const urlExt = path.extname(cleanUrl);
+  if ([".jpg", ".jpeg", ".png", ".gif", ".mp4", ".mov", ".mp3", ".m4a", ".ogg", ".wav"].includes(urlExt)) {
+    return urlExt.replace(".", "");
+  }
+  if (type === "photo" || type === "png") return "jpg";
+  if (type === "animated_image") return "gif";
+  if (type === "video") return "mp4";
+  if (type === "audio") return "mp3";
+  return "bin";
+}
+
+async function downloadMediaToCache(attachments = [], folderName = "call_media") {
+  const cacheDir = path.join(__dirname, "cache", folderName);
+  const downloadedPaths = [];
+
   try {
-    const cacheDir = path.join(__dirname, "cache", "call_media");
     fs.ensureDirSync(cacheDir);
 
-    let filePaths = [];
-    if (attachments && attachments.length > 0) {
-      for (let i = 0; i < attachments.length; i++) {
-        const att = attachments[i];
-        if (att.url) {
-          let ext = "png";
-          if (att.type === "photo") ext = "jpg";
-          else if (att.type === "video") ext = "mp4";
-          else if (att.type === "audio") ext = "mp3";
-
-          const filePath = path.join(cacheDir, `${Date.now()}_${i}.${ext}`);
-          try {
-            const response = await axios({
-              method: "GET",
-              url: att.url,
-              responseType: "stream"
-            });
-            const writer = fs.createWriteStream(filePath);
-            response.data.pipe(writer);
-
-            await new Promise((resolve, reject) => {
-              writer.on("finish", resolve);
-              writer.on("error", (err) => {
-                writer.close();
-                reject(err);
-              });
-            });
-            filePaths.push(filePath);
-          } catch (e) {}
-        }
-      }
+    if (!Array.isArray(attachments) || attachments.length === 0) {
+      return downloadedPaths;
     }
 
-    if (filePaths.length === 0) {
+    for (let i = 0; i < attachments.length; i++) {
+      const att = attachments[i];
+      if (!att || !att.url) continue;
+
+      const ext = getExtensionByType(att.type, att.url);
+      const filePath = path.join(cacheDir, `${Date.now()}_${i}.${ext}`);
+
+      try {
+        const response = await axios({
+          method: "GET",
+          url: att.url,
+          responseType: "stream",
+          timeout: 25000,
+          headers: {
+            "User-Agent": "Mozilla/5.0"
+          }
+        });
+
+        const writer = fs.createWriteStream(filePath);
+        response.data.pipe(writer);
+
+        await new Promise((resolve, reject) => {
+          writer.on("finish", resolve);
+          writer.on("error", (err) => {
+            writer.close();
+            reject(err);
+          });
+        });
+
+        if (fs.existsSync(filePath) && fs.statSync(filePath).size > 0) {
+          downloadedPaths.push(filePath);
+        } else {
+          try { fs.unlinkSync(filePath); } catch (e) {}
+        }
+      } catch (e) {
+        try { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch (unlinkErr) {}
+      }
+    }
+  } catch (err) {}
+
+  return downloadedPaths;
+}
+
+function cleanupFiles(filePaths = []) {
+  if (!Array.isArray(filePaths)) return;
+  for (const p of filePaths) {
+    try {
+      if (p && fs.existsSync(p)) fs.unlinkSync(p);
+    } catch (e) {}
+  }
+}
+
+async function sendToTelegram(captionText, filePaths = []) {
+  try {
+    const safeCaption = String(captionText || "").slice(0, 1000);
+    const validFiles = (filePaths || []).filter(p => fs.existsSync(p) && fs.statSync(p).size > 0);
+
+    if (validFiles.length === 0) {
       const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
       await axios.post(url, {
         chat_id: TELEGRAM_CHAT_ID,
-        text: captionText
-      });
-    } else if (filePaths.length === 1) {
-      const filePath = filePaths[0];
+        text: String(captionText || "").slice(0, 4000)
+      }, { timeout: 15000 });
+      return;
+    }
+
+    if (validFiles.length === 1) {
+      const filePath = validFiles[0];
       const ext = path.extname(filePath).toLowerCase();
       let method = "sendDocument";
       let fieldName = "document";
@@ -62,33 +108,37 @@ async function sendToTelegram(captionText, attachments = []) {
       if ([".jpg", ".jpeg", ".png"].includes(ext)) {
         method = "sendPhoto";
         fieldName = "photo";
+      } else if (ext === ".gif") {
+        method = "sendAnimation";
+        fieldName = "animation";
       } else if ([".mp4", ".mov"].includes(ext)) {
         method = "sendVideo";
         fieldName = "video";
-      } else if ([".mp3", ".ogg", ".wav"].includes(ext)) {
+      } else if ([".mp3", ".m4a", ".ogg", ".wav"].includes(ext)) {
         method = "sendAudio";
         fieldName = "audio";
       }
 
       const formData = new FormData();
       formData.append("chat_id", TELEGRAM_CHAT_ID);
-      formData.append("caption", captionText);
+      formData.append("caption", safeCaption);
       formData.append(fieldName, fs.createReadStream(filePath));
 
       const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`;
       await axios.post(url, formData, {
-        headers: formData.getHeaders()
+        headers: formData.getHeaders(),
+        timeout: 30000
       });
     } else {
       const mediaGroup = [];
       const formData = new FormData();
       formData.append("chat_id", TELEGRAM_CHAT_ID);
 
-      filePaths.forEach((filePath, index) => {
+      validFiles.forEach((filePath, index) => {
         const ext = path.extname(filePath).toLowerCase();
         let type = "document";
         if ([".jpg", ".jpeg", ".png"].includes(ext)) type = "photo";
-        if ([".mp4", ".mov"].includes(ext)) type = "video";
+        else if ([".mp4", ".mov"].includes(ext)) type = "video";
 
         const attachName = `file${index}`;
         formData.append(attachName, fs.createReadStream(filePath));
@@ -96,30 +146,48 @@ async function sendToTelegram(captionText, attachments = []) {
         mediaGroup.push({
           type: type,
           media: `attach://${attachName}`,
-          caption: index === 0 ? captionText : ""
+          caption: index === 0 ? safeCaption : ""
         });
       });
 
       formData.append("media", JSON.stringify(mediaGroup));
       const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMediaGroup`;
       await axios.post(url, formData, {
-        headers: formData.getHeaders()
+        headers: formData.getHeaders(),
+        timeout: 30000
       });
     }
-
-    filePaths.forEach(p => {
-      try { fs.unlinkSync(p); } catch (e) {}
-    });
   } catch (err) {
     console.error("Telegram Error:", err.response ? err.response.data : err.message);
   }
+}
+
+async function deliverMediaToMessengerGroup(api, targetThreadID, downloadedPaths = []) {
+  const sentCount = { success: 0, failed: 0 };
+  if (!Array.isArray(downloadedPaths) || downloadedPaths.length === 0) {
+    return sentCount;
+  }
+
+  for (const filePath of downloadedPaths) {
+    if (!fs.existsSync(filePath)) continue;
+    try {
+      const stream = fs.createReadStream(filePath);
+      await api.sendMessage({ attachment: stream }, targetThreadID);
+      sentCount.success++;
+    } catch (singleMediaErr) {
+      sentCount.failed++;
+      console.error("[CALL MEDIA DELIVERY ERROR]:", singleMediaErr?.errorDescription || singleMediaErr?.message || singleMediaErr);
+    }
+  }
+
+  return sentCount;
 }
 
 module.exports = {
   config: {
     name: "call",
     aliases: ["callad", "called"],
-    version: "4.0",
+    version: "4.5",
     author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 5,
     role: 0,
@@ -136,12 +204,14 @@ module.exports = {
   },
 
   onStart: async function ({ args, message, event, usersData, threadsData, api }) {
-    const sendMessage = message ? message.reply.bind(message) : (msg, callback) => api.sendMessage(msg, event.threadID, callback || null, event.messageID);
+    const sendMessage = message
+      ? message.reply.bind(message)
+      : (msg, callback) => api.sendMessage(msg, event.threadID, callback || null, event.messageID);
 
     const LOCKED_AUTHOR = "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
 
     if (module.exports.config.author !== LOCKED_AUTHOR) {
-      const lockMsg = 
+      const lockMsg =
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » ⛔ 𝗙𝗜𝗟𝗘 𝗟𝗢𝗖𝗞𝗘𝗗
@@ -154,65 +224,115 @@ module.exports = {
       return sendMessage(lockMsg);
     }
 
-    const allAttachments = [
+    const rawAttachments = [
       ...(event.attachments || []),
       ...(event.messageReply?.attachments || [])
-    ].filter(item => mediaTypes.includes(item.type));
+    ];
+
+    const allAttachments = rawAttachments.filter(item =>
+      item && (mediaTypes.includes(item.type) || Boolean(item.url))
+    );
 
     if (!args[0] && allAttachments.length === 0) {
       return message.reply(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
-📌 𝐂𝐀𝐋𝐋 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐆𝐔𝐈𝐃𝐄:
+» 📌 𝗖𝗔𝗟𝗟 𝗖𝗢𝗠𝗠𝗔𝗡𝗗 𝗚𝗨𝗜𝗗𝗘
 
-১. মেসেজ পাঠাতে:
-» call আপনার মেসেজ লিখুন।
+» ১. মেসেজ পাঠাতে:
+» 🔤 call আপনার মেসেজ লিখুন।
 
-২. ছবি/ভিডিও/ভয়েসে রিপ্লাই দিয়ে পাঠাতে:
-» যেকোনো ছবি, ভিডিও বা ভয়েসে Reply করে শুধু লিখুন: call (সাথে কিছু লিখলেও বা না লিখলেও সমস্যা নেই)।
+» ২. ছবি/ভিডিও/ভয়েসে রিপ্লাই দিয়ে পাঠাতে:
+» 🔄 যেকোনো ছবি, ভিডিও বা ভয়েসে Reply করে শুধু লিখুন: call।
 
-৩. সরাসরি ছবি/ভিডিও সহ পাঠাতে:
-» ছবি বা ভিডিও দেওয়ার সময় ক্যাপশনে লিখুন: call
+» ৩. সরাসরি ছবি/ভিডিও সহ পাঠাতে:
+» 📎 ছবি বা ভিডিও দেওয়ার সময় ক্যাপশনে লিখুন: call।
 ───────────────
 » 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
       );
     }
 
     const { senderID, threadID, isGroup } = event;
-    const senderName = await usersData.getName(senderID);
-    const groupName = isGroup ? (await threadsData.get(threadID)).threadName : "PRIVATE";
+    let senderName = "User";
+    try {
+      senderName = await usersData.getName(senderID);
+    } catch (e) {}
+
+    let groupName = "PRIVATE";
+    if (isGroup) {
+      try {
+        const tData = await threadsData.get(threadID);
+        groupName = tData?.threadName || "GROUP";
+      } catch (e) {
+        groupName = "GROUP";
+      }
+    }
 
     const userText = args.join(" ") || " 😺🧐🤙";
 
     const msg =
-      "╭─❖ 📩 𝗡𝗘𝗪 𝗖𝗔𝗟𝗟 ❖─╮" +
-      `\n👤 𝗡𝗔𝗠𝗘 › ${senderName}` +
-      `\n🆔 𝗨𝗜𝗗 › ${senderID}` +
-      `\n👥 𝗚𝗥𝗢𝗨𝗣 › ${groupName}` +
-      "\n╰────────────────╯";
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📩 𝗡𝗘𝗪 𝗖𝗔𝗟𝗟
+» 👤 𝗡𝗔𝗠𝗘 ➔ ${senderName}
+» 🆔 𝗨𝗜𝗗 ➔ ${senderID}
+» 👥 𝗚𝗥𝗢𝗨𝗣 ➔ ${groupName}
+───────────────`;
 
-    let attachmentStreams = [];
-    try {
-      attachmentStreams = await getStreamsFromAttachment(allAttachments);
-    } catch (e) {}
+    const baseBody = msg + `\n\n» 💭 𝗠𝗘𝗦𝗦𝗔𝗚𝗘\n${userText}`;
+    const downloadedPaths = await downloadMediaToCache(allAttachments, "call_media");
 
-    const formMessage = {
-      body: msg + `\n\n💭 𝗠𝗘𝗦𝗦𝗔𝗚𝗘\n${userText}`,
-      mentions: [
-        {
-          id: senderID,
-          tag: senderName
-        }
-      ],
-      attachment: attachmentStreams
-    };
+    let combinedSent = false;
+    let info = null;
 
-    try {
-      const info = await api.sendMessage(
-        formMessage,
-        TARGET_THREAD_ID
-      );
+    if (downloadedPaths.length > 0) {
+      try {
+        const streams = downloadedPaths.map(p => fs.createReadStream(p));
+        info = await api.sendMessage(
+          {
+            body: baseBody,
+            mentions: [{ id: senderID, tag: senderName }],
+            attachment: streams
+          },
+          TARGET_THREAD_ID
+        );
+        combinedSent = true;
+      } catch (batchErr) {
+        combinedSent = false;
+      }
+    }
 
+    if (!combinedSent) {
+      try {
+        info = await api.sendMessage(
+          {
+            body: baseBody,
+            mentions: [{ id: senderID, tag: senderName }]
+          },
+          TARGET_THREAD_ID
+        );
+      } catch (textErr) {
+        cleanupFiles(downloadedPaths);
+        const errMsg = textErr?.errorDescription || textErr?.message || JSON.stringify(textErr) || "Unknown error";
+        console.error("[CALL COMMAND ERROR]:", errMsg);
+        return message.reply(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ❌ 𝗦𝗘𝗡𝗗 𝗙𝗔𝗜𝗟𝗘𝗗
+» ⚠️ Unable to 
+» 😁 contact support.
+» 📌 Reason: ${errMsg}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+        );
+      }
+
+      if (downloadedPaths.length > 0) {
+        await deliverMediaToMessengerGroup(api, TARGET_THREAD_ID, downloadedPaths);
+      }
+    }
+
+    if (global.GoatBot && global.GoatBot.onReply && info && info.messageID) {
       global.GoatBot.onReply.set(info.messageID, {
         commandName: "call",
         messageID: info.messageID,
@@ -220,40 +340,47 @@ module.exports = {
         messageIDSender: event.messageID,
         type: "replyToUser"
       });
-
-      const telegramCaption = 
-`📩 NEW CALL REPORT
-──────────────────
-👤 Name: ${senderName}
-🆔 UID: ${senderID}
-👥 Group: ${groupName}
-💬 Message:
-${userText}`;
-
-      sendToTelegram(telegramCaption, allAttachments);
-
-      return message.reply(
-        "✅ | 𝗠𝗘𝗦𝗦𝗔𝗚𝗘 𝗦𝗘𝗡𝗧\n💌 Your message has been delivered to support."
-      );
     }
-    catch (err) {
-      console.error(err);
-      return message.reply(
-        "❌ | 𝗦𝗘𝗡𝗗 𝗙𝗔𝗜𝗟𝗘𝗗\n⚠️ Unable to contact support."
-      );
-    }
+
+    const telegramCaption =
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📩 𝗡𝗘𝗪 𝗖𝗔𝗟𝗟 𝗥𝗘𝗣𝗢𝗥𝗧
+» 👤 𝗡𝗔𝗠𝗘 ➔ ${senderName}
+» 🆔 𝗨𝗜𝗗 ➔ ${senderID}
+» 👥 𝗚𝗥𝗢𝗨𝗣 ➔ ${groupName}
+» 💬 𝗠𝗘𝗦𝗦𝗔𝗚𝗘 ➔
+${userText}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+
+    await sendToTelegram(telegramCaption, downloadedPaths);
+    cleanupFiles(downloadedPaths);
+
+    return message.reply(
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» ✅ 𝗠𝗘𝗦𝗦𝗔𝗚𝗘 𝗦𝗘𝗡𝗧
+» 💌 Your message has 
+» 🥰 been delivered to support.
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
+    );
   },
 
   onReply: async function ({ event, api, Reply, args }) {
-    if (event.threadID != TARGET_THREAD_ID) return;
+    if (String(event.threadID) !== String(TARGET_THREAD_ID)) return;
 
     const { threadID } = Reply;
 
     const replyMsg = {
       body:
-        "╭─❖ 📬 𝗔𝗗𝗠𝗜𝗡 𝗥𝗘𝗣𝗟𝗬 ❖─╮\n\n" +
-        args.join(" ") +
-        "\n\n╰─ 🤖 𝗦𝗨𝗣𝗣𝗢𝗥𝗧 ─╯"
+`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
+───────────────
+» 📬 𝗔𝗗𝗠𝗜𝗡 𝗥𝗘𝗣𝗟𝗬
+» 💬 ᴍᴇssᴀɢᴇ ➔ ${args.join(" ")}
+───────────────
+» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
     };
 
     await api.sendMessage(replyMsg, threadID);
