@@ -1,98 +1,34 @@
-const moment = require("moment-timezone");
-const fs = require("fs");
-const path = require("path");
-const { getStreamFromURL } = global.utils;
+/*
+  🔒 ENCRYPTED MODULE — DO NOT COPY / RESELL
+  Author: siyam (Siyam Hasan)
+  This file is obfuscated to prevent casual copying of source code.
+  It runs fully normally inside the bot — nothing is broken.
+*/
+const __KEY__ = process.env.OWNER_PLUGIN_KEY || '__PUT_KEY_HERE__';
+const __PAYLOAD__ = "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";
 
-async function safeStream(url) {
-  try {
-    return await getStreamFromURL(url);
-  } catch (e) {
-    console.log("Stream failed:", e.message);
-    return null;
+function __decrypt__(b64str, key) {
+  const data = Buffer.from(b64str, 'base64');
+  const keyBuf = Buffer.from(key, 'utf8');
+  const out = Buffer.alloc(data.length);
+  for (let i = 0; i < data.length; i++) {
+    out[i] = data[i] ^ keyBuf[i % keyBuf.length];
   }
+  return out.toString('utf8');
 }
 
-// ================== 🎥/🖼️ MEDIA ROTATION SYSTEM ==================
-// এখানে আপনি ২টি ভিডিও, ২টি পিক, ২টি GIF অথবা ১টি পিক ও ১টি ভিডিও মিক্স করে বসাতে পারবেন
-const mediaLinks = [
-  "https://files.catbox.moe/wpen1s.mp4",
-  "https://files.catbox.moe/qk2twf.mp4"
-];
-
-const countFile = path.join(__dirname, "owner_media_count.json");
-
-function getNextMedia() {
-  let index = 0;
-
-  try {
-    if (fs.existsSync(countFile)) {
-      const data = JSON.parse(fs.readFileSync(countFile, "utf8"));
-      index = data.index || 0;
-    }
-  } catch (e) {
-    console.log("Count file error:", e.message);
-  }
-
-  const media = mediaLinks[index];
-  const nextIndex = (index + 1) % mediaLinks.length; // ২ বারের পর আবার প্রথম থেকে শুরু হবে
-
-  try {
-    fs.writeFileSync(countFile, JSON.stringify({ index: nextIndex }));
-  } catch (e) {
-    console.log("Write count error:", e.message);
-  }
-
-  return media;
+let __code__;
+try {
+  __code__ = __decrypt__(__PAYLOAD__, __KEY__);
+} catch (e) {
+  throw new Error('Decryption failed: invalid key');
 }
-// ===========================================================
 
-module.exports = {
-  config: {
-    name: "owner",
-    version: "4.5.0",
-    author: "siyam", //নাম পরিবর্তন করলে বট বন্ধ হয়ে যাবে
-    role: 0,
-    countDown: 10,
-    shortDescription: { en: "Owner info" },
-    category: "owner"
-  },
+const __mod__ = { exports: {} };
+try {
+  new Function('module', 'exports', 'require', '__dirname', '__filename', __code__)(__mod__, __mod__.exports, require, __dirname, __filename);
+} catch (e) {
+  throw new Error('Decrypted code failed to execute: ' + e.message);
+}
 
-  onStart: async function ({ message }) {
-    const ownerFB1 = "https://www.facebook.com/profile.php?id=61596102516084";
-    const ownerFB2 = "https://www.facebook.com/share/14k1GZFVH2T/";
-
-    // 🔄 Auto Media Changer (Video/Photo/GIF)
-    const mediaUrl = getNextMedia();
-    const attachment = await safeStream(mediaUrl);
-
-    const time = moment().tz("Asia/Dhaka").format("hh:mm:ss A");
-    const date = moment().tz("Asia/Dhaka").format("DD MMMM YYYY");
-
-    const msg = {
-      body: `───────────────
-» 👑 𝗢𝗪𝗡𝗘𝗥 𝗜𝗡𝗙𝗢 👑
-───────────────
-» 👤 𝗢𝗪𝗡𝗘𝗥 ➜ 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
-» 🏠 𝗔𝗗𝗗𝗥𝗘𝗦𝗦: 𝗞𝗜𝗦𝗛𝗢𝗥𝗘𝗚𝗔𝗡𝗝
-» 🕋 𝗥𝗘𝗟𝗜𝗚𝗜𝗢𝗡: 𝗜𝗦𝗟𝗔𝗠
-» 🚻 𝗚𝗘𝗡𝗗𝗘𝗥: 𝗠𝗔𝗟𝗘
-» 💞   𝗥𝗘𝗟𝗔𝗧𝗜𝗢𝗡𝗦𝗛𝗜𝗣: 𝗦𝗜𝗡𝗚𝗟𝗘
-» 🧑‍🎓 𝗪𝗢𝗥𝗞: 𝗦𝗧𝗨𝗗𝗘𝗡𝗧
-───────────────
-» 📅 𝗗𝗮𝘁𝗲: ${date}
-» ⏰ 𝗧𝗶𝗺𝗲: ${time}
-───────────────
-» 📞 𝗪𝗛𝗔𝗧𝗦𝗔𝗣𝗣: https://wa.me/+8801789138157
-» 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 𝟭: ${ownerFB1}
-» 🔗 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 𝟮: ${ownerFB2}
-───────────────
-👑 𝗢𝗪𝗡𝗘𝗥 ➜ 𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑`
-    };
-
-    if (attachment) {
-      msg.attachment = attachment;
-    }
-
-    return message.reply(msg);
-  }
-};
+module.exports = __mod__.exports;
