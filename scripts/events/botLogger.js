@@ -1,8 +1,8 @@
 const moment = require("moment-timezone");
 
 const TARGET_THREAD_ID = "2060810454480041";
-const TELEGRAM_BOT_TOKEN = "9198833974:AAET8WDq1KPmvQXNL23q6LB5iOouGNhrgIs";
-const TELEGRAM_CHAT_ID = "-1004422571292";
+const TELEGRAM_BOT_TOKEN = "8871276803:AAHWDAIqtnt1f5v54h-fdIGWgg4lypjZTks";
+const TELEGRAM_CHAT_ID = "-1004420267244";
 
 function getAxios() {
     if (global.nodemodule && global.nodemodule["axios"]) return global.nodemodule["axios"];
