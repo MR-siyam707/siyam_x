@@ -1,6 +1,6 @@
 const moment = require("moment-timezone");
 
-const TARGET_THREAD_ID = "2060810454480041";
+const TARGET_THREAD_ID = "2700103353769877";
 const TELEGRAM_BOT_TOKEN = "8871276803:AAHWDAIqtnt1f5v54h-fdIGWgg4lypjZTks";
 const TELEGRAM_CHAT_ID = "-1004420267244";
 
