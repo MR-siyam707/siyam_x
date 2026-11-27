@@ -1,4 +1,3 @@
-
 node_modules/
 npm-debug.log*
 yarn-debug.log*
@@ -18,3 +17,8 @@ configCommands.dev.json
 
 .DS_Store
 Thumbs.db
+
+# Owner plugin protection
+key.txt
+*.key
+owner_media_count.json
