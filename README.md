@@ -1,8 +1,8 @@
-🔥 𓆩𝐌𝐑-𝐒𝐈𝐘𝐀𝐌𓆪 𝗠𝗘𝗦𝗦𝗘𝗡𝗚𝗘𝗥 𝗖𝗛𝗔𝗧 𝗕𝗢𝗧
+💋 𓆩𝐌𝐑-𝐒𝐈𝐘𝐀𝐌𓆪 🎁
 
-<!-- NEON PROFILE BANNER --><p align="center">
+<h1 align="center">🍂 𓆩𝐌𝐑-𝐒𝐈𝐘𝐀𝐌𓆪<br>𝗠𝗘𝗦𝗦𝗘𝗡𝗚𝗘𝗥 𝗖𝗛𝗔𝗧 𝗕𝗢𝗧</h1><!-- NEON PROFILE BANNER --><p align="center">
   <a href="https://github.com/siyam-sys/botV7">
-    <img src="https://i.imgur.com/C5LX7BN.gif" width="100%">
+    <img src="https://i.imgur.com/C5LX7BN.gif" width="100%" alt="MR SIYAM Banner">
   </a>
 </p><!-- PROFILE PHOTO --><p align="center">
   <img src="./dashboard/images/Siyam-photo-float.svg" width="75%" alt="Siyam Hasan Profile">
@@ -17,7 +17,6 @@
   <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white">
   <img src="https://img.shields.io/badge/Messenger-0068FF?style=flat-square&logo=messenger&logoColor=white">
   <img src="https://img.shields.io/badge/Telegram-26A5E4?style=flat-square&logo=telegram&logoColor=white">
-  <img src="https://img.shields.io/badge/Railway-7B39ED?style=flat-square&logo=railway&logoColor=white">
 </p><h3 align="center">ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴍʏ ᴄʜᴀᴛ ʙ𝚘ᴛ</h3><p align="center">
   <img src="https://raw.githubusercontent.com/DalpatRathore/dalpatrathore/main/assets/images/line-1.svg">
 </p><p align="center">
@@ -34,9 +33,9 @@
   <a href="https://youtu.be/vKzIu2iyg8I?feature=shared">
     <img src="https://img.youtube.com/vi/gPf_BFhQz_w/hqdefault.jpg" width="85%" alt="Bot Setup Tutorial">
   </a>
-</p><p align="center">𝐂𝐋𝐈𝐂𝐊 𝐓𝐇𝐄 𝐓𝐇𝐔𝐌𝐁𝐍𝐀𝐈𝐋 𝐓𝐎 𝐖𝐀𝐓𝐂𝐇</p>---
+</p><p align="center"><b>𝐂𝐋𝐈𝐂𝐊 𝐓𝐇𝐄 𝐓𝐇𝐔𝐌𝐁𝐍𝐀𝐈𝐋 𝐓𝐎 𝐖𝐀𝐓𝐂𝐇</b></p>---
 
-<h2 align="center">🚀 𝐁𝐎𝐓 𝐒𝐓𝐀𝐓𝐔𝐒 & 𝐌𝐎𝐍𝐈𝐓𝐎𝐑𝐈𝐍𝐆</h2><p align="center">
+<h2 align="center">🐲 𝐁𝐎𝐓 𝐒𝐓𝐀𝐓𝐔𝐒 & 𝐌𝐎𝐍𝐈𝐓𝐎𝐑𝐈𝐍𝐆</h2><p align="center">
   <a href="https://github.com/siyam-sys/botV7">
     <img src="./dashboard/images/render-keepalive-banner.svg" width="100%" alt="Render Keep Alive Dashboard">
   </a>
@@ -46,27 +45,7 @@
   </a>
 </p>---
 
-<h2 align="center">🚄 𝐑𝐀𝐈𝐋𝐖𝐀𝐘 𝐃𝐄𝐏𝐋𝐎𝐘𝐌𝐄𝐍𝐓</h2><p align="center">
-  <a href="https://railway.com/dashboard">
-    <img src="https://img.shields.io/badge/DEPLOY_ON_RAILWAY-7B39ED?style=for-the-badge&logo=railway&logoColor=white">
-  </a>
-</p><p align="center">
-  <b>⚡ AUTOMATIC RESTART • NODE.JS • RAILWAY</b>
-</p>Railway Configuration
-
-Save the following configuration in the repository root as "railway.json".
-
-{
-  "$schema": "https://railway.com/railway.schema.json",
-  "deploy": {
-    "startCommand": "npm start",
-    "restartPolicyType": "ALWAYS"
-  }
-}
-
----
-
-<h2 align="center">📊 𝐆𝐈𝐓𝐇𝐔𝐁 𝐒𝐓𝐀𝐓𝐒</h2><p align="center">
+<h2 align="center">🛢️ 𝐆𝐈𝐓𝐇𝐔𝐁 𝐒𝐓𝐀𝐓𝐒</h2><p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=siyam-sys&show_icons=true&theme=tokyonight&bg_color=000000&title_color=00ffff&icon_color=ff00ff&text_color=ffffff" width="95%">
 </p>---
 
@@ -79,19 +58,12 @@ Save the following configuration in the repository root as "railway.json".
 </p>---
 
 <h2 align="center">📈 𝐀𝐂𝐓𝐈𝐕𝐈𝐓𝐘 𝐆𝐑𝐀𝐏𝐇</h2><p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=siyam-sys&bg_color=000000&color=00ff00&line=00ffff&point=ff0000&area=true&hide_border=true" width="100%">
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=siyam-sys&bg_color=000000&color=00ff00&line=00ffff&point=ff0000&area=true&hide_border=true" width="100%" alt="Siyam GitHub Activity Graph">
 </p>---
 
 <h2 align="center">👤 𝐀𝐁𝐎𝐔𝐓 𝐌𝐄</h2><p align="center">
   <b>𝐀 𝐏𝐀𝐒𝐒𝐈𝐎𝐍𝐀𝐓𝐄 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑 𝐅𝐑𝐎𝐌 𝐁𝐀𝐍𝐆𝐋𝐀𝐃𝐄𝐒𝐇</b>
-</p>- ➪ 𝐍𝐀𝐌𝐄 : 𓆩𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐒𝐀𝐍𓆪
-- ➪ 𝐋𝐎𝐂𝐀𝐓𝐈𝐎𝐍 : 𝐁𝐀𝐍𝐆𝐋𝐀𝐃𝐄𝐒𝐇
-- ➪ 𝐄𝐃𝐔𝐂𝐀𝐓𝐈𝐎𝐍 : 𝐒𝐓𝐔𝐃𝐄𝐍𝐓
-- ➪ 🔰 𝗣𝗥𝗘𝗙𝗜𝗫 : "{ , }"
-- ➪ 📊 𝗧𝗢𝗧𝗔𝗟 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗦 : 𝟐𝟓𝟎+ (Auto-Sync)
-- ➪ ⚙️ 𝗦𝗨𝗣𝗣𝗢𝗥𝗧 : 𝐕𝟕 𝗕𝗢𝗧
-
----
+</p><div align="center"><p><b>➪ 𝐍𝐀𝐌𝐄 :</b> 𓆩𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐒𝐀𝐍𓆪</p><p><b>➪ 𝐋𝐎𝐂𝐀𝐓𝐈𝐎𝐍 :</b> 𝐁𝐀𝐍𝐆𝐋𝐀𝐃𝐄𝐒𝐇</p><p><b>➪ 𝐄𝐃𝐔𝐂𝐀𝐓𝐈𝐎𝐍 :</b> 𝐒𝐓𝐔𝐃𝐄𝐍𝐓</p><p><b>🔰 𝗣𝗥𝗘𝗙𝗜𝗫 :</b> { , }</p><p><b>📊 𝗧𝗢𝗧𝗔𝗟 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗦 :</b> 𝟐𝟓𝟎+ (Auto-Sync)</p><p><b>⚙️ 𝗦𝗨𝗣𝗣𝗢𝗥𝗧 :</b> 𝐕𝟕 𝗕𝗢𝗧</p></div>---
 
 <h2 align="center">📞 𝐂𝐎𝐍𝐓𝐀𝐂𝐓 𝐌𝐄</h2><p align="center">
   <a href="https://facebook.com/61590360434650">
