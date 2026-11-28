@@ -1,1 +1,507 @@
 
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:html="http://www.w3.org/1999/xhtml"
+     viewBox="0 0 960 1400" width="960" height="1400">
+
+<title>SIYAM HASAN — WELCOME TO REALITY</title>
+
+<defs>
+  <linearGradient id="bg" x2="1" y2="1">
+    <stop stop-color="#08051c"/>
+    <stop offset=".48" stop-color="#10112d"/>
+    <stop offset="1" stop-color="#02040d"/>
+  </linearGradient>
+
+  <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#00f5ff"/>
+    <stop offset=".32" stop-color="#8c52ff"/>
+    <stop offset=".65" stop-color="#ff38b8"/>
+    <stop offset="1" stop-color="#ffe66d"/>
+    <animate attributeName="x1" values="0;1;0" dur="6s" repeatCount="indefinite"/>
+  </linearGradient>
+
+  <linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#ffffff"/>
+    <stop offset=".5" stop-color="#8cf9ff"/>
+    <stop offset="1" stop-color="#4c91d9"/>
+  </linearGradient>
+
+  <radialGradient id="glow">
+    <stop stop-color="#00eaff" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#00eaff" stop-opacity="0"/>
+  </radialGradient>
+
+  <filter id="shine" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="8" result="b"/>
+    <feMerge>
+      <feMergeNode in="b"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+
+  <filter id="shadow">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
+
+  <clipPath id="listClip">
+    <rect x="105" y="525" width="750" height="690" rx="28"/>
+  </clipPath>
+
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+    <path d="M42 0H0V42" fill="none" stroke="#8bfaff" stroke-opacity=".07"/>
+    <circle cx="1" cy="1" r="1.5" fill="#8bfaff" opacity=".2"/>
+  </pattern>
+</defs>
+
+<!-- BACKGROUND -->
+<rect width="960" height="1400" rx="40" fill="url(#bg)"/>
+<rect width="960" height="1400" rx="40" fill="url(#grid)"/>
+
+<circle cx="120" cy="250" r="300" fill="url(#glow)">
+  <animate attributeName="r" values="240;340;240" dur="7s" repeatCount="indefinite"/>
+</circle>
+<circle cx="850" cy="1000" r="360" fill="url(#glow)">
+  <animate attributeName="r" values="300;400;300" dur="8s" repeatCount="indefinite"/>
+</circle>
+
+<!-- FRAME -->
+<rect x="20" y="20" width="920" height="1360" rx="38"
+      fill="none" stroke="url(#neon)" stroke-width="3" filter="url(#shine)"/>
+<rect x="34" y="34" width="892" height="1332" rx="30"
+      fill="none" stroke="#ffffff" stroke-opacity=".16"/>
+
+<!-- CORNER LIGHTS -->
+<g fill="#ffffff" filter="url(#shine)">
+  <circle cx="48" cy="48" r="5">
+    <animate attributeName="opacity" values=".1;1;.1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="912" cy="48" r="5">
+    <animate attributeName="opacity" values="1;.1;1" dur="1.7s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="48" cy="1352" r="5">
+    <animate attributeName="opacity" values=".1;1;.1" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="912" cy="1352" r="5">
+    <animate attributeName="opacity" values="1;.1;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+</g>
+
+<!-- HEADER -->
+<g text-anchor="middle">
+  <text x="480" y="105" font-family="Arial" font-size="20"
+        letter-spacing="9" fill="#8cfaff">THE DIGITAL UNIVERSE</text>
+
+  <text x="480" y="205" font-family="Arial" font-size="66"
+        font-weight="900" letter-spacing="3"
+        fill="url(#silver)" filter="url(#shine)">WELCOME TO</text>
+
+  <text x="480" y="292" font-family="Arial" font-size="82"
+        font-weight="900" letter-spacing="3"
+        fill="url(#neon)" filter="url(#shine)">REALITY</text>
+
+  <path d="M170 330H790" stroke="url(#neon)" stroke-width="3" opacity=".8"/>
+  <path d="M350 330H610" stroke="#ffffff" stroke-width="5" filter="url(#shine)">
+    <animate attributeName="opacity" values=".1;1;.1" dur="2s" repeatCount="indefinite"/>
+  </path>
+
+  <text x="480" y="395" font-family="Arial" font-size="34"
+        font-weight="900" letter-spacing="5" fill="#ffffff">SIYAM HASAN</text>
+
+  <text x="480" y="433" font-family="Arial" font-size="17"
+        letter-spacing="5" fill="#75eaf5">OWNER • CREATOR • DEVELOPER</text>
+</g>
+
+<!-- STATUS PANEL -->
+<rect x="125" y="465" width="710" height="42" rx="21"
+      fill="#071d2a" stroke="#38e8ed" stroke-opacity=".6"/>
+
+<g text-anchor="middle" font-family="Arial">
+  <text x="480" y="492" font-size="17" font-weight="bold"
+        fill="#b9ffff">SIYAMBOT REPOSITORY • LIVE FILE SHOWCASE</text>
+</g>
+
+<!-- FILE SHOWCASE FRAME -->
+<rect x="95" y="515" width="770" height="720" rx="32"
+      fill="#030b18" fill-opacity=".96"
+      stroke="url(#neon)" stroke-width="2.5"/>
+
+<rect x="107" y="527" width="746" height="696" rx="25"
+      fill="none" stroke="#ffffff" stroke-opacity=".13"/>
+
+<!-- LIST HEADER -->
+<g font-family="Arial" text-anchor="middle">
+  <text x="480" y="570" font-size="23" font-weight="bold"
+        fill="#b6ffff" letter-spacing="4">BOT FILE DIRECTORY</text>
+  <text x="480" y="600" font-size="14"
+        fill="#819eae" letter-spacing="3">COMMANDS • EVENTS • CORE FILES</text>
+</g>
+
+<!-- SCROLLING FILE LIST -->
+<g clip-path="url(#listClip)">
+  <foreignObject x="125" y="620" width="710" height="590">
+    <html:div xmlns="http://www.w3.org/1999/xhtml"
+      style="width:710px;height:590px;overflow:hidden;
+             font-family:Arial,sans-serif;text-align:center;">
+      <html:style>
+        .roll {
+          animation: fileScroll 150s linear infinite;
+          font-family:Arial,sans-serif;
+          font-size:23px;
+          font-weight:700;
+          line-height:39px;
+          letter-spacing:1px;
+          text-shadow:0 0 9px currentColor;
+        }
+        .roll div:nth-child(4n+1) {color:#51f5ff;}
+        .roll div:nth-child(4n+2) {color:#d18aff;}
+        .roll div:nth-child(4n+3) {color:#ff83d2;}
+        .roll div:nth-child(4n) {color:#ffe58b;}
+        .roll .section {
+          color:#ffffff;
+          font-size:18px;
+          letter-spacing:4px;
+          padding:15px 0;
+          text-shadow:0 0 12px #00eaff;
+        }
+        @keyframes fileScroll {
+          from {transform:translateY(590px);}
+          to {transform:translateY(-100%);}
+        }
+      </html:style>
+
+      <html:div class="roll">
+        <html:div class="section">✦ MAIN BOT FILES ✦</html:div>
+        <html:div>Siyam.js</html:div>
+        <html:div>Main.js</html:div>
+        <html:div>SiyamKeepalive.js</html:div>
+        <html:div>package.json</html:div>
+        <html:div>config.json</html:div>
+        <html:div>railway.json</html:div>
+        <html:div>index.html</html:div>
+        <html:div>README.md</html:div>
+        <html:div>COMMANDS.md</html:div>
+        <html:div>GOAT_COMPAT.md</html:div>
+
+        <html:div class="section">✦ COMMAND FILES ✦</html:div>
+        <html:div>0admin.js</html:div>
+        <html:div>4k.js</html:div>
+        <html:div>Admin.js</html:div>
+        <html:div>BestFriend.js</html:div>
+        <html:div>Bot.js</html:div>
+        <html:div>Gan.js</html:div>
+        <html:div>Info.js</html:div>
+        <html:div>Islam.js</html:div>
+        <html:div>Nokia.js</html:div>
+        <html:div>Offbot.js</html:div>
+        <html:div>Owner.js</html:div>
+        <html:div>Pat.js</html:div>
+        <html:div>Prefix.js</html:div>
+        <html:div>Ramadanauto.js</html:div>
+        <html:div>Rushia.js</html:div>
+        <html:div>Shoti.js</html:div>
+        <html:div>acp.js</html:div>
+        <html:div>adbot.js</html:div>
+        <html:div>add.js</html:div>
+        <html:div>addadmin.js</html:div>
+        <html:div>adduser.js</html:div>
+        <html:div>adminadd.js</html:div>
+        <html:div>adminlist.js</html:div>
+        <html:div>adminonly.js</html:div>
+        <html:div>adminupdate.js</html:div>
+        <html:div>age.js</html:div>
+        <html:div>ai.js</html:div>
+        <html:div>alert.js</html:div>
+        <html:div>allah.js</html:div>
+        <html:div>allbox.js</html:div>
+        <html:div>allvideo.js</html:div>
+        <html:div>ang-bn.js</html:div>
+        <html:div>ang-en.js</html:div>
+        <html:div>animate.js</html:div>
+        <html:div>anime.js</html:div>
+        <html:div>animedp.js</html:div>
+        <html:div>animegarl.js</html:div>
+        <html:div>animegilr.js</html:div>
+        <html:div>antiflood.js</html:div>
+        <html:div>antijoin.js</html:div>
+        <html:div>antilink2.js</html:div>
+        <html:div>antiout.js</html:div>
+        <html:div>approve.js</html:div>
+        <html:div>arrest.js</html:div>
+        <html:div>art.js</html:div>
+        <html:div>attitudevideo.js</html:div>
+        <html:div>autobirthday.js</html:div>
+        <html:div>autodl.js</html:div>
+        <html:div>autoseen.js</html:div>
+        <html:div>baby.js</html:div>
+        <html:div>ban.js</html:div>
+        <html:div>batslap.js</html:div>
+        <html:div>bc.js</html:div>
+        <html:div>bday.js</html:div>
+        <html:div>bestie.js</html:div>
+        <html:div>bestu.js</html:div>
+        <html:div>bf.js</html:div>
+        <html:div>bigtext.js</html:div>
+        <html:div>bijiboy.js</html:div>
+        <html:div>bijigirl.js</html:div>
+        <html:div>bikashf.js</html:div>
+        <html:div>birthday.js</html:div>
+        <html:div>bondu.js</html:div>
+        <html:div>bonk.js</html:div>
+        <html:div>botautoban.js</html:div>
+        <html:div>box.js</html:div>
+        <html:div>boxadmin.js</html:div>
+        <html:div>boxinfo.js</html:div>
+        <html:div>boypp.js</html:div>
+        <html:div>bro.js</html:div>
+        <html:div>broken.js</html:div>
+        <html:div>call.js</html:div>
+        <html:div>caption.js</html:div>
+        <html:div>car.js</html:div>
+        <html:div>catbox.js</html:div>
+        <html:div>chipa.js</html:div>
+        <html:div>chor.js</html:div>
+        <html:div>ckbot.js</html:div>
+        <html:div>ckuaer.js</html:div>
+        <html:div>config.js</html:div>
+        <html:div>cot.js</html:div>
+        <html:div>couple.js</html:div>
+        <html:div>coupledp.js</html:div>
+        <html:div>cpt.js</html:div>
+        <html:div>cricket.js</html:div>
+        <html:div>crush.js</html:div>
+        <html:div>crush1.js</html:div>
+        <html:div>csino.js</html:div>
+        <html:div>daily.js</html:div>
+        <html:div>deletemsg.js</html:div>
+        <html:div>dim.js</html:div>
+        <html:div>dirthdayAuto.js</html:div>
+        <html:div>dog.js</html:div>
+        <html:div>doya.js</html:div>
+        <html:div>edit.js</html:div>
+        <html:div>edit2.js</html:div>
+        <html:div>editpic.js</html:div>
+        <html:div>emojimix.js</html:div>
+        <html:div>extaprefix.js</html:div>
+        <html:div>family.js</html:div>
+        <html:div>fbcover.js</html:div>
+        <html:div>fbkick.js</html:div>
+        <html:div>fblink.js</html:div>
+        <html:div>fbpost.js</html:div>
+        <html:div>file.js</html:div>
+        <html:div>fire.js</html:div>
+        <html:div>fixspam.js</html:div>
+        <html:div>flux.js</html:div>
+        <html:div>fokir.js</html:div>
+        <html:div>font.js</html:div>
+        <html:div>fork.js</html:div>
+        <html:div>fp.js</html:div>
+        <html:div>friends.js</html:div>
+        <html:div>garl.js</html:div>
+        <html:div>garl2.js</html:div>
+        <html:div>getlink.js</html:div>
+        <html:div>gf.js</html:div>
+        <html:div>girlpp.js</html:div>
+        <html:div>gitHub.js</html:div>
+        <html:div>give.js</html:div>
+        <html:div>google.js</html:div>
+        <html:div>goru.js</html:div>
+        <html:div>gptgen.js</html:div>
+        <html:div>group.js</html:div>
+        <html:div>groupemoji.js</html:div>
+        <html:div>groupimage.js</html:div>
+        <html:div>groupname.js</html:div>
+        <html:div>hack.js</html:div>
+        <html:div>help.js</html:div>
+        <html:div>hi.js</html:div>
+        <html:div>hug.js</html:div>
+        <html:div>hug2.js</html:div>
+        <html:div>imgur.js</html:div>
+        <html:div>in.js</html:div>
+        <html:div>inbox.js</html:div>
+        <html:div>install.js</html:div>
+        <html:div>islamic.js</html:div>
+        <html:div>jail.js</html:div>
+        <html:div>join.js</html:div>
+        <html:div>juti.js</html:div>
+        <html:div>juwelalert.js</html:div>
+        <html:div>juwelvai.js</html:div>
+        <html:div>jwl.js</html:div>
+        <html:div>kick.js</html:div>
+        <html:div>kickall.js</html:div>
+        <html:div>kiss.js</html:div>
+        <html:div>kiss1.js</html:div>
+        <html:div>kiss2.js</html:div>
+        <html:div>kiss3.js</html:div>
+        <html:div>listadmin.js</html:div>
+        <html:div>listbox.js</html:div>
+        <html:div>listfriend.js</html:div>
+        <html:div>load.js</html:div>
+        <html:div>lock.js</html:div>
+        <html:div>love.js</html:div>
+        <html:div>love1.js</html:div>
+        <html:div>love2.js</html:div>
+        <html:div>love3.js</html:div>
+        <html:div>lv.js</html:div>
+        <html:div>lv2.js</html:div>
+        <html:div>lv3.js</html:div>
+        <html:div>married.js</html:div>
+        <html:div>married2.js</html:div>
+        <html:div>married3.js</html:div>
+        <html:div>mention.js</html:div>
+        <html:div>menu.js</html:div>
+        <html:div>mp3.js</html:div>
+        <html:div>newbox.js</html:div>
+        <html:div>night.js</html:div>
+        <html:div>noti.js</html:div>
+        <html:div>notice.js</html:div>
+        <html:div>numinfo.js</html:div>
+        <html:div>out.js</html:div>
+        <html:div>outall.js</html:div>
+        <html:div>pabna.js</html:div>
+        <html:div>pair.js</html:div>
+        <html:div>pair1.js</html:div>
+        <html:div>pair2.js</html:div>
+        <html:div>pairing.js</html:div>
+        <html:div>pending.js</html:div>
+        <html:div>pet.js</html:div>
+        <html:div>pic.js</html:div>
+        <html:div>poli.js</html:div>
+        <html:div>post.js</html:div>
+        <html:div>pp.js</html:div>
+        <html:div>profile.js</html:div>
+        <html:div>prompt.js</html:div>
+        <html:div>protect.js</html:div>
+        <html:div>qr.js</html:div>
+        <html:div>quiz.js</html:div>
+        <html:div>random.js</html:div>
+        <html:div>rank.js</html:div>
+        <html:div>rasian.js</html:div>
+        <html:div>reaction-px.js</html:div>
+        <html:div>restrat.js</html:div>
+        <html:div>rip.js</html:div>
+        <html:div>rip1.js</html:div>
+        <html:div>rules.js</html:div>
+        <html:div>sadvide.js</html:div>
+        <html:div>sala.js</html:div>
+        <html:div>say.js</html:div>
+        <html:div>scan.js</html:div>
+        <html:div>search.js</html:div>
+        <html:div>selfadmin.js</html:div>
+        <html:div>sendmsg.js</html:div>
+        <html:div>sendsms.js</html:div>
+        <html:div>setbot.js</html:div>
+        <html:div>setemoji.js</html:div>
+        <html:div>setexp.js</html:div>
+        <html:div>setjoin.js</html:div>
+        <html:div>setname.js</html:div>
+        <html:div>setpp.js</html:div>
+        <html:div>setprefix.js</html:div>
+        <html:div>setprofile.js</html:div>
+        <html:div>settings.js</html:div>
+        <html:div>setupbot.js</html:div>
+        <html:div>shayri.js</html:div>
+        <html:div>shortcut.js</html:div>
+        <html:div>sigma.js</html:div>
+        <html:div>sigmaboy.js</html:div>
+        <html:div>silent.js</html:div>
+        <html:div>sing.js</html:div>
+        <html:div>sing2.js</html:div>
+        <html:div>single.js</html:div>
+        <html:div>slap.js</html:div>
+        <html:div>slap1.js</html:div>
+        <html:div>slap2.js</html:div>
+        <html:div>sms.js</html:div>
+        <html:div>song.js</html:div>
+        <html:div>spam.js</html:div>
+        <html:div>spamban.js</html:div>
+        <html:div>ss.js</html:div>
+        <html:div>stalk.js</html:div>
+        <html:div>status.js</html:div>
+        <html:div>supportgc.js</html:div>
+        <html:div>sura.js</html:div>
+        <html:div>suspend.js</html:div>
+        <html:div>system.js</html:div>
+        <html:div>tag.js</html:div>
+        <html:div>text.js</html:div>
+        <html:div>textoff.js</html:div>
+        <html:div>textpro.js</html:div>
+        <html:div>theme.js</html:div>
+        <html:div>thread.js</html:div>
+        <html:div>tid.js</html:div>
+        <html:div>toilet.js</html:div>
+        <html:div>tokai.js</html:div>
+        <html:div>top.js</html:div>
+        <html:div>translated.js</html:div>
+        <html:div>uid.js</html:div>
+        <html:div>umma.js</html:div>
+        <html:div>unsend.js</html:div>
+        <html:div>up2.js</html:div>
+        <html:div>upt.js</html:div>
+        <html:div>uptime.js</html:div>
+        <html:div>video.js</html:div>
+        <html:div>vip.js</html:div>
+        <html:div>wallpaper.js</html:div>
+        <html:div>weather.js</html:div>
+        <html:div>wish.js</html:div>
+        <html:div>women.js</html:div>
+        <html:div>x.js</html:div>
+        <html:div>youtube.js</html:div>
+        <html:div>zip.js</html:div>
+        <html:div>zuck.js</html:div>
+
+        <html:div class="section">✦ EVENT FILES ✦</html:div>
+        <html:div>adminupdate.js</html:div>
+        <html:div>antijoin.js</html:div>
+        <html:div>antiout.js</html:div>
+        <html:div>autosetname.js</html:div>
+        <html:div>god.js</html:div>
+        <html:div>joinNoti.js</html:div>
+        <html:div>juwelGuard.js</html:div>
+        <html:div>leavenoti.js</html:div>
+
+        <html:div class="section">✦ CORE SYSTEM ✦</html:div>
+        <html:div>guardian/AUTO_COOKIE.js</html:div>
+        <html:div>guardian/cli.js</html:div>
+        <html:div>guardian/core.js</html:div>
+        <html:div>guardian/start.js</html:div>
+        <html:div>guardian/totp.js</html:div>
+        <html:div>includes/listen.js</html:div>
+        <html:div>includes/power.js</html:div>
+        <html:div>includes/silent.js</html:div>
+        <html:div>includes/solo.js</html:div>
+        <html:div>utils/console.js</html:div>
+        <html:div>utils/index.js</html:div>
+        <html:div>utils/log.js</html:div>
+        <html:div>languages/en.lang</html:div>
+        <html:div>config.json</html:div>
+        <html:div>package.json</html:div>
+        <html:div>railway.json</html:div>
+
+        <html:div class="section">✦ SIYAM HASAN ✦</html:div>
+        <html:div>BUILT WITH PASSION</html:div>
+        <html:div>WELCOME TO REALITY</html:div>
+      </html:div>
+    </html:div>
+  </foreignObject>
+</g>
+
+<!-- LIST FOOTER -->
+<rect x="125" y="1248" width="710" height="50" rx="25"
+      fill="#071c2a" stroke="url(#neon)" stroke-width="1.5"/>
+
+<g text-anchor="middle" font-family="Arial">
+  <text x="480" y="1280" font-size="18"
+        fill="#c8ffff" letter-spacing="3">268 COMMANDS • 8 EVENTS</text>
+
+  <text x="480" y="1335" font-size="22"
+        font-weight="bold" letter-spacing="6"
+        fill="url(#neon)" filter="url(#shine)">SIYAM HASAN</text>
+</g>
+
+<!-- FINAL LIGHT -->
+<path d="M160 1360H800" stroke="url(#neon)" stroke-width="2">
+  <animate attributeName="opacity" values=".2;1;.2" dur="2.5s" repeatCount="indefinite"/>
+</path>
+
+</svg>
