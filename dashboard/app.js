@@ -1,3 +1,4 @@
+
 const express = require("express");
 const app = express();
 const fileUpload = require("express-fileupload");
@@ -15,6 +16,7 @@ const bcrypt = require("bcrypt");
 const axios = require("axios");
 const mimeDB = require("mime-db");
 const http = require("http");
+const crypto = require("crypto");
 const server = http.createServer(app);
 
 const imageExt = ["png", "gif", "webp", "jpeg", "jpg"];
@@ -29,7 +31,6 @@ const audioExt = ["3gp", "aa", "aac", "aax", "act", "aiff", "alac", "amr",
 	"ogg", "oga", "mogg", "opus", "ra", "rm", "raw", "rf64", "sln", "tta",
 	"voc", "vox", "wav", "wma", "wv", "webm", "8svx", "cd"
 ];
-
 
 module.exports = async (api) => {
 	if (!api)
@@ -52,6 +53,7 @@ module.exports = async (api) => {
 	const OAuth2 = google.auth.OAuth2;
 	const OAuth2_client = new OAuth2(clientId, clientSecret);
 	OAuth2_client.setCredentials({ refresh_token: refreshToken });
+
 	let accessToken;
 	try {
 		accessToken = await OAuth2_client.getAccessToken();
@@ -73,7 +75,6 @@ module.exports = async (api) => {
 		}
 	});
 
-
 	const {
 		threadModel,
 		userModel,
@@ -83,13 +84,6 @@ module.exports = async (api) => {
 		dashBoardData
 	} = global.db;
 
-
-	// const verifyCodes = {
-	//     fbid: [],
-	//     register: [],
-	//     forgetPass: []
-	// };
-
 	eta.configure({
 		useWith: true
 	});
@@ -98,22 +92,28 @@ module.exports = async (api) => {
 	app.engine("eta", eta.renderFile);
 	app.set("view engine", "eta");
 
-	app.use(bodyParser.json());
-	app.use(bodyParser.urlencoded({ extended: true }));
+	app.disable("x-powered-by");
+	app.use(bodyParser.json({ limit: "1mb" }));
+	app.use(bodyParser.urlencoded({ extended: true, limit: "1mb" }));
 	app.use(cookieParser());
+
+	const sessionSecret = process.env.DASHBOARD_SESSION_SECRET;
+
+	if (!sessionSecret || sessionSecret.length < 32)
+		throw new Error("DASHBOARD_SESSION_SECRET must be set and at least 32 characters long.");
+
 	app.use(session({
-		secret: randomStringApikey(10),
+		secret: sessionSecret,
 		resave: false,
-		saveUninitialized: true,
+		saveUninitialized: false,
 		cookie: {
-			secure: false,
+			secure: process.env.NODE_ENV === "production",
 			httpOnly: true,
-			maxAge: 1000 * 60 * 60 * 24 * 7 // 7 days
+			sameSite: "lax",
+			maxAge: 1000 * 60 * 60 * 24 * 7
 		}
 	}));
 
-
-	// public folder 
 	app.use("/css", express.static(`${__dirname}/css`));
 	app.use("/js", express.static(`${__dirname}/js`));
 	app.use("/images", express.static(`${__dirname}/images`));
@@ -121,9 +121,17 @@ module.exports = async (api) => {
 	require("./passport-config.js")(Passport, dashBoardData, bcrypt);
 	app.use(Passport.initialize());
 	app.use(Passport.session());
-	app.use(fileUpload());
+
+	app.use(fileUpload({
+		limits: {
+			fileSize: 10 * 1024 * 1024
+		},
+		abortOnLimit: true,
+		useTempFiles: false
+	}));
 
 	app.use(flash());
+
 	app.use(function (req, res, next) {
 		res.locals.gRecaptcha_siteKey = gRecaptcha.siteKey;
 		res.locals.__dirname = __dirname;
@@ -136,10 +144,11 @@ module.exports = async (api) => {
 
 	const generateEmailVerificationCode = require("./scripts/generate-Email-Verification.js");
 
-	// ————————————————— MIDDLEWARE ————————————————— //
 	const createLimiter = (ms, max) => rateLimit({
-		windowMs: ms, // 5 minutes
+		windowMs: ms,
 		max,
+		standardHeaders: true,
+		legacyHeaders: false,
 		handler: (req, res) => {
 			res.status(429).send({
 				status: "error",
@@ -150,25 +159,40 @@ module.exports = async (api) => {
 
 	const middleWare = require("./middleware/index.js")(checkAuthConfigDashboardOfThread);
 
-	// ————————————————————————————————————————————— //
-
 	async function checkAuthConfigDashboardOfThread(threadData, userID) {
 		if (!isNaN(threadData))
 			threadData = await threadsData.get(threadData);
-		return threadData.adminIDs?.includes(userID) || threadData.members?.some(m => m.userID == userID && m.permissionConfigDashboard == true) || false;
+		return threadData.adminIDs?.includes(userID) ||
+			threadData.members?.some(m => m.userID == userID && m.permissionConfigDashboard == true) ||
+			false;
 	}
 
 	const isVideoFile = (mimeType) => videoExt.includes(mimeDB[mimeType]?.extensions?.[0]);
 
 	async function isVerifyRecaptcha(responseCaptcha) {
+		if (!responseCaptcha)
+			return false;
+
 		const secret = gRecaptcha.secretKey;
-		const verifyUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secret}&response=${responseCaptcha}`;
-		const verify = await axios.get(verifyUrl);
-		return verify.data.success;
+		if (!secret)
+			return false;
+
+		try {
+			const verifyUrl = "https://www.google.com/recaptcha/api/siteverify";
+			const verify = await axios.post(verifyUrl, null, {
+				params: {
+					secret,
+					response: responseCaptcha
+				},
+				timeout: 10000
+			});
+			return verify.data?.success === true;
+		}
+		catch (err) {
+			return false;
+		}
 	}
 
-
-	// ROUTES & MIDDLWARE
 	const {
 		unAuthenticated,
 		isWaitVerifyAccount,
@@ -202,34 +226,44 @@ module.exports = async (api) => {
 		res.render("home");
 	});
 
-	app.get("/stats", async (req, res) => {
-		let fcaVersion;
+	app.get("/stats", async (req, res, next) => {
 		try {
-			fcaVersion = require("fb-chat-api/package.json").version;
-		}
-		catch (e) {
-			fcaVersion = "unknown";
-		}
+			let fcaVersion;
+			try {
+				fcaVersion = require("fb-chat-api/package.json").version;
+			}
+			catch (e) {
+				fcaVersion = "unknown";
+			}
 
-		const totalThread = (await threadsData.getAll()).filter(t => t.threadID.toString().length > 15).length;
-		const totalUser = (await usersData.getAll()).length;
-		const prefix = config.prefix;
-		const uptime = utils.convertTime(process.uptime() * 1000);
+			const totalThread = (await threadsData.getAll()).filter(t => t.threadID.toString().length > 15).length;
+			const totalUser = (await usersData.getAll()).length;
+			const prefix = config.prefix;
+			const uptime = utils.convertTime(process.uptime() * 1000);
 
-		res.render("stats", {
-			fcaVersion,
-			totalThread,
-			totalUser,
-			prefix,
-			uptime,
-			uptimeSecond: process.uptime()
-		});
+			res.render("stats", {
+				fcaVersion,
+				totalThread,
+				totalUser,
+				prefix,
+				uptime,
+				uptimeSecond: process.uptime()
+			});
+		}
+		catch (err) {
+			next(err);
+		}
 	});
 
-	app.get("/profile", isAuthenticated, async (req, res) => {
-		res.render("profile", {
-			userData: await usersData.get(req.user.facebookUserID) || {}
-		});
+	app.get("/profile", isAuthenticated, async (req, res, next) => {
+		try {
+			res.render("profile", {
+				userData: await usersData.get(req.user.facebookUserID) || {}
+			});
+		}
+		catch (err) {
+			next(err);
+		}
 	});
 
 	app.get("/donate", (req, res) => res.render("donate"));
@@ -238,7 +272,7 @@ module.exports = async (api) => {
 		req.logout(function (err) {
 			if (err)
 				return next(err);
-			res.redirect("/");
+			req.session.destroy(() => res.redirect("/"));
 		});
 	});
 
@@ -248,6 +282,7 @@ module.exports = async (api) => {
 				status: "error",
 				message: getText("app", "notPermissionChangeFbstate")
 			});
+
 		const { fbstate } = req.body;
 		if (!fbstate)
 			return res.send({
@@ -255,7 +290,11 @@ module.exports = async (api) => {
 				message: getText("app", "notFoundFbstate")
 			});
 
-		fs.writeFileSync(process.cwd() + (process.env.NODE_ENV == "production" || process.env.NODE_ENV == "development" ? "/account.dev.txt" : "/account.txt"), fbstate);
+		fs.writeFileSync(
+			process.cwd() + (process.env.NODE_ENV == "production" || process.env.NODE_ENV == "development" ? "/account.dev.txt" : "/account.txt"),
+			fbstate
+		);
+
 		res.send({
 			status: "success",
 			message: getText("app", "changedFbstateSuccess")
@@ -265,11 +304,14 @@ module.exports = async (api) => {
 			process.exit(2);
 		});
 	});
+
 	app.get("/uptime", global.responseUptimeCurrent);
 
 	app.get("/changefbstate", isAuthenticated, isVeryfiUserIDFacebook, isAdmin, (req, res) => {
+		const filePath = process.cwd() + (process.env.NODE_ENV == "production" || process.env.NODE_ENV == "development" ? "/account.dev.txt" : "/account.txt");
+
 		res.render("changeFbstate", {
-			currentFbstate: fs.readFileSync(process.cwd() + (process.env.NODE_ENV == "production" || process.env.NODE_ENV == "development" ? "/account.dev.txt" : "/account.txt"), "utf8")
+			currentFbstate: fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : ""
 		});
 	});
 
@@ -285,10 +327,12 @@ module.exports = async (api) => {
 		res.status(404).render("404");
 	});
 
-	// catch global error	
 	app.use((err, req, res, next) => {
-		if (err.message == "Login sessions require session support. Did you forget to use `express-session` middleware?")
-			return res.status(500).send(getText("app", "serverError"));
+		utils.log.error("DASHBOARD", err);
+		if (res.headersSent)
+			return next(err);
+
+		res.status(500).send(getText("app", "serverError"));
 	});
 
 	const PORT = config.dashBoard.port || config.serverUptime.port || 3001;
@@ -297,19 +341,18 @@ module.exports = async (api) => {
 		: process.env.API_SERVER_EXTERNAL == "https://api.glitch.com"
 			? `${process.env.PROJECT_DOMAIN}.glitch.me`
 			: `localhost:${PORT}`}`;
+
 	dashBoardUrl.includes("localhost") && (dashBoardUrl = dashBoardUrl.replace("https", "http"));
+
 	await server.listen(PORT);
 	utils.log.info("DASHBOARD", `Dashboard is running: ${dashBoardUrl}`);
+
 	if (config.serverUptime.socket.enable == true)
 		require("../bot/login/socketIO.js")(server);
 };
 
 function randomStringApikey(max) {
-	let text = "";
-	const possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-	for (let i = 0; i < max; i++)
-		text += possible.charAt(Math.floor(Math.random() * possible.length));
-	return text;
+	return crypto.randomBytes(max).toString("hex");
 }
 
 function randomNumberApikey(maxLength) {
@@ -321,11 +364,14 @@ function randomNumberApikey(maxLength) {
 }
 
 function validateEmail(email) {
-	const re = /^(([^<>()\[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+	const re = /^(([^<>()\[\]\\.,;:\s@\"]+(\.[^<>()\\.,;:\s@\"]+)*)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 	return re.test(email);
 }
 
 function convertSize(byte) {
-	return byte > 1024 ? byte > 1024 * 1024 ? (byte / 1024 / 1024).toFixed(2) + " MB" : (byte / 1024).toFixed(2) + " KB" : byte + " Byte";
+	return byte > 1024
+		? byte > 1024 * 1024
+			? (byte / 1024 / 1024).toFixed(2) + " MB"
+			: (byte / 1024).toFixed(2) + " KB"
+		: byte + " Byte";
 }
-
