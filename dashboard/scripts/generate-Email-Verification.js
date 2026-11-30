@@ -1,66 +1,77 @@
-const { config } = global.GoatBot;
+const config = global.GoatBot?.config || {};
 
-module.exports = (code, text) => `<body class="main full-padding" style="margin: 0;padding: 0;-webkit-text-size-adjust: 100%;">
-<table class="wrapper"
-    style="border-collapse: collapse;table-layout: fixed;min-width: 320px;width: 100%;background-color: #fff;"
-    cellpadding="0" cellspacing="0" role="presentation">
-    <tbody>
-        <div style="background-color: #f5f6f8;">
-            <div class="layout one-col stack"
-                style="Margin: 0 auto;max-width: 600px;min-width: 320px; width: 320px;width: calc(28000% - 167400px);overflow-wrap: break-word;word-wrap: break-word;word-break: break-word;">
-                <div class="layout__inner" style="border-collapse: collapse;display: table;width: 100%;">
-                    <div class="column"
-                        style="text-align: left;color: #717a8a;font-size: 16px;line-height: 24px;font-family: sans-serif;">
+function escapeHTML(value) {
+	return String(value ?? "")
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&#39;");
+}
 
-                        <div style="Margin-left: 20px;Margin-right: 20px;Margin-top: 24px;">
-                        </div>
+module.exports = (code, text) => {
+	const expireMinutes = Number(config.dashBoard?.expireVerifyCode) > 0
+		? Math.ceil(config.dashBoard.expireVerifyCode / 60000)
+		: 5;
 
-                        <div style="Margin-left: 20px;Margin-right: 20px;">
-                            <div style="mso-line-height-rule: exactly;mso-text-raise: 11px;vertical-align: middle;">
-                                <h2 style="Margin-top: 0;Margin-bottom: 16px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 20px;line-height: 28px;text-align: center;">Your Verification Code</h2>
-                                <h2 style="Margin-top: 0;Margin-bottom: 16px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 20px;line-height: 28px;text-align: center;">Mã xác thực này có hiệu lực trong ${config.dashBoard.expireVerifyCode / 60000} phút</h2>
-                            </div>
-                        </div>
+	const safeCode = escapeHTML(code);
+	const safeText = escapeHTML(text || "Enter this verification code in field:");
 
-                        <div style="Margin-left: 20px;Margin-right: 20px;">
-                            <div style="mso-line-height-rule: exactly;mso-text-raise: 11px;vertical-align: middle;">
-                                <h3
-                                    style="Margin-top: 0;Margin-bottom: 12px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 17px;line-height: 26px;text-align: center;">
-                                    ${text || 'Enter this verification code in field:'}</h3>
-                            </div>
-                        </div>
-
-                        <div style="Margin-left: 20px;Margin-right: 20px;">
-                            <div
-                                style="display: block; width: 60%; margin: 30px auto; background-color: #ddd; border-radius: 40px; padding: 20px; text-align: center; font-size: 34px; letter-spacing: 10px;">
-                                ${code}
-                            </div>
-                        </div>
-
-                        <div style="Margin-left: 20px;Margin-right: 20px;">
-                            <div style="mso-line-height-rule: exactly;mso-text-raise: 11px;vertical-align: middle;">
-                                <h3
-                                    style="Margin-top: 0;Margin-bottom: 12px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 17px;line-height: 26px;text-align: center;">
-                                    Nếu bạn không thực hiện hành động trên hãy bỏ qua email này</h3>
-                            </div>
-                        </div>
-
-                        <div style="Margin-left: 20px;Margin-right: 20px;Margin-bottom: 24px;">
-                            <div>
-                                <div style="padding-top: 8px; text-align: center"><span
-                                        style="padding-right: 4px;"><a
-                                            style="text-decoration: underline;transition: opacity 0.1s ease-in;color: #000;display: inline-block;"><img
-                                                style="border: 0;"
-                                                src="https://i1.createsend1.com/static/eb/master/13-the-blueprint-3/images/socialmedia/facebook-brandcolor-medium-circle.png"
-                                                alt="Facebook" height="32" width="32" cm_dontimportimage></a></span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </tbody>
-</table>
-</body>`;
+	return `<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Verification Code</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f5f6f8;font-family:Arial,sans-serif;">
+	<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;background-color:#f5f6f8;">
+		<tr>
+			<td align="center" style="padding:30px 15px;">
+				<table role="presentation" cellpadding="0" cellspacing="0" width="600" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;">
+					<tr>
+						<td align="center" style="padding:30px 20px 10px;">
+							<h2 style="margin:0;color:#333333;font-size:24px;font-weight:600;">Your Verification Code</h2>
+						</td>
+					</tr>
+					<tr>
+						<td align="center" style="padding:10px 20px;">
+							<p style="margin:0;color:#555555;font-size:16px;line-height:26px;">
+								This code expires in ${expireMinutes} minutes.
+							</p>
+							<p style="margin:0;color:#555555;font-size:16px;line-height:26px;">
+								Mã xác thực có hiệu lực trong ${expireMinutes} phút.
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<td align="center" style="padding:15px 20px;">
+							<p style="margin:0;color:#555555;font-size:16px;line-height:24px;">
+								${safeText}
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<td align="center" style="padding:20px;">
+							<div style="display:inline-block;background:#eeeeee;border-radius:12px;padding:20px 30px;color:#222222;font-size:32px;font-weight:bold;letter-spacing:8px;">
+								${safeCode}
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td align="center" style="padding:15px 20px 30px;">
+							<p style="margin:0;color:#777777;font-size:14px;line-height:24px;">
+								If you did not request this code, ignore this email.
+							</p>
+							<p style="margin:0;color:#777777;font-size:14px;line-height:24px;">
+								Nếu bạn không thực hiện hành động này, hãy bỏ qua email.
+							</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>`;
+};
