@@ -1,35 +1,53 @@
+
 const axios = require("axios");
+
 /**
- * 
- * @param {string} cookie Cookie string as `c_user=123;xs=123;datr=123;` format
- * @param {string} userAgent User agent string
- * @returns {Promise<Boolean>} True if cookie is valid, false if not
+ * Checks connectivity to Facebook without treating every network error
+ * as proof that the account session is invalid.
+ *
+ * Returns:
+ *   true  = request reached a response that indicates a session
+ *   false = session appears invalid
+ *   null  = unable to determine due to network/server error
  */
 module.exports = async function (cookie, userAgent) {
+	if (!cookie || typeof cookie !== "string")
+		return false;
+
 	try {
 		const response = await axios({
-			url: 'https://mbasic.facebook.com/settings',
+			url: "https://mbasic.facebook.com/settings",
 			method: "GET",
 			headers: {
 				cookie,
-				"user-agent": userAgent || 'Mozilla/5.0 (Linux; Android 12; M2102J20SG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36',
-				"accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-				"accept-language": "vi,en-US;q=0.9,en;q=0.8",
-				"sec-ch-prefers-color-scheme": "dark",
-				"sec-ch-ua": "\"Chromium\";v=\"112\", \"Microsoft Edge\";v=\"112\", \"Not:A-Brand\";v=\"99\"",
-				"sec-ch-ua-mobile": "?0",
-				"sec-ch-ua-platform": "\"Windows\"",
-				"sec-fetch-dest": "document",
-				"sec-fetch-mode": "navigate",
-				"sec-fetch-site": "none",
-				"sec-fetch-user": "?1",
-				"upgrade-insecure-requests": "1"
-			}
+				"user-agent": userAgent || "Mozilla/5.0",
+				accept: "text/html,application/xhtml+xml",
+			},
+			timeout: 15000,
+			maxRedirects: 5,
+			validateStatus: () => true
 		});
-		
-		return response.data.includes('/privacy/xcs/action/logging/') || response.data.includes('/notifications.php?') || response.data.includes('href="/login/save-password-interstitial');
+
+		if (response.status >= 500 || response.status === 429)
+			return null;
+
+		const html = typeof response.data === "string" ? response.data : "";
+
+		if (
+			html.includes("/login/") ||
+			html.includes("checkpoint") ||
+			response.status === 401 ||
+			response.status === 403
+		)
+			return false;
+
+		if (response.status >= 200 && response.status < 400)
+			return true;
+
+		return null;
 	}
-	catch (e) {
-		return false;
+	catch (error) {
+		// Network failures are not evidence of an expired session.
+		return null;
 	}
 };
