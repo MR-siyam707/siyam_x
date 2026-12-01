@@ -60,7 +60,7 @@ module.exports = {
 
 		try {
 			const userData = (await usersData.get(targetID)) || {};
-			const rawName = userData.name || "Nijhum User";
+			const rawName = userData.name || "Facebook User";
 			let userName = cleanText(rawName).toUpperCase();
 			if (!userName) userName = "VIP USER";
 
