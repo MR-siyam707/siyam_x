@@ -14,7 +14,7 @@ let server = null;
 function startProject() {
   if (shuttingDown || child) return;
 
-  log.info("MESSENGER", "Starting GoatBot...");
+  log.info("MESSENGER", "Starting SIYAM CHAT BOT...");
 
   child = spawn(process.execPath, ["Goat.js"], {
     cwd: __dirname,
@@ -35,7 +35,6 @@ function startProject() {
 
     if (code === 2 && !restarting) {
       restarting = true;
-
       setTimeout(() => {
         restarting = false;
         startProject();
