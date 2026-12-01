@@ -1,6 +1,7 @@
 const { spawn } = require("child_process");
 const express = require("express");
 const log = require("./logger/log.js");
+require("./logger/diagnostics.js")();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -26,8 +27,8 @@ function startProject() {
     log.error("MESSENGER", "Process error: " + error.message);
   });
 
-  child.on("close", (code) => {
-    log.info("MESSENGER", "Bot stopped with code: " + code);
+  child.on("close", (code, signal) => {
+    log.warn("MESSENGER", "Bot process exited. code=" + code + " signal=" + signal);
     child = null;
 
     if (shuttingDown) return;
