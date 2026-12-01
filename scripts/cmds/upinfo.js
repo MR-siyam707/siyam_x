@@ -76,7 +76,7 @@ module.exports = {
       ctx.fillStyle = titleGrad;
       ctx.shadowColor = "#ff00cc";
       ctx.shadowBlur = 10;
-      ctx.fillText("✨ NIJHUM BOT SYSTEM ✨", 60, 90);
+      ctx.fillText("✨ 𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍 SYSTEM ✨", 60, 90);
       ctx.shadowBlur = 0;
 
       const uptime = process.uptime();
