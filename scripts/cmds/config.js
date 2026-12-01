@@ -30,7 +30,7 @@ module.exports = {
 » 🤦 পরিবর্তন করা হয়েছে!
 » ⚠️ এই কমান্ডটি নষ্ট করা হলো।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, messageID);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, messageID);
     }
 
     const { config } = global.GoatBot;
@@ -47,7 +47,7 @@ module.exports = {
 » 👑 বট এডমিন ব্যবহার
 » 🔐 করতে পারবে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, messageID);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, messageID);
     }
 
     const menuMsg = 
@@ -80,7 +80,7 @@ module.exports = {
 » 💡 যে অপশনটি চান সেটির 
 » 🔢 নম্বর দিয়ে Reply করুন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`;
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`;
 
     return api.sendMessage(menuMsg, threadID, (err, info) => {
       global.GoatBot.onReply.set(info.messageID, {
@@ -106,7 +106,7 @@ module.exports = {
 » ⚠️ আপনি এই মেনুটি 
 » 🚫 সিলেক্ট করতে পারবেন না!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, messageID);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, messageID);
     }
 
     const sendMsg = (txt) => api.sendMessage(txt, threadID, messageID);
@@ -122,7 +122,7 @@ module.exports = {
 » ✍️ Bio পরিবর্তন করতে টেক্সট লিখুন।
 » 🗑️ মুছে ফেলতে 'delete' লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -139,7 +139,7 @@ module.exports = {
 » 🏷️ NICKNAME EDITOR
 » ✍️ নতুন Nickname লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -159,7 +159,7 @@ module.exports = {
 ───────────────
 ${txt}
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       }
 
       else if (['4', '04'].includes(choice)) {
@@ -172,7 +172,7 @@ ${txt}
 ───────────────
 ${txt}
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       }
 
       else if (['5', '05'].includes(choice)) {
@@ -185,7 +185,7 @@ ${txt}
 ───────────────
 ${txt}
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       }
 
       else if (['6', '06'].includes(choice)) {
@@ -196,7 +196,7 @@ ${txt}
 » 📸 ছবির লিংক অথবা ছবি পাঠিয়ে 
 » 🔁 এই মেসেজে Reply করুন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -214,7 +214,7 @@ ${txt}
 » 🟢 Shield অন করতে 'on' লিখুন
 » 🔴 অফ করতে 'off' লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -231,7 +231,7 @@ ${txt}
 » 🔕 BLOCK USER
 » 🆔 যাকে ব্লক করতে চান তার UID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -248,7 +248,7 @@ ${txt}
 » 🔔 UNBLOCK USER
 » 🆔 যাকে আনব্লক করতে চান তার UID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -266,7 +266,7 @@ ${txt}
 » ✍️ পোস্টের বিষয়বস্তু লিখে 
 » 🔁 এই মেসেজে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -283,7 +283,7 @@ ${txt}
 » 🗑️ DELETE POST
 » 🆔 যে পোস্ট ডিলিট করতে চান তার Post ID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -300,7 +300,7 @@ ${txt}
 » 💬 COMMENT POST (USER)
 » 🔗 Post ID এবং কমেন্ট লিখুন (ফরম্যাট: PostID | কমেন্ট)
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -317,7 +317,7 @@ ${txt}
 » 👨‍👩‍👧‍👦 COMMENT POST (GROUP)
 » 🔗 Post ID এবং কমেন্ট লিখুন (ফরম্যাট: PostID | কমেন্ট)
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -335,7 +335,7 @@ ${txt}
 » 🔗 Post ID এবং রিয়েকশন লিখুন (LIKE, LOVE, CARE, HAHA, WOW, SAD, ANGRY)
 » (ফরম্যাট: PostID | LOVE)
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -352,7 +352,7 @@ ${txt}
 » 👥 ADD FRIEND
 » 🆔 যাকে ফ্রেন্ড রিকুয়েস্ট পাঠাতে চান তার UID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -369,7 +369,7 @@ ${txt}
 » ✅ ACCEPT FRIEND REQUEST
 » 🆔 ফ্রেন্ড রিকুয়েস্ট একসেপ্ট করতে UID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -386,7 +386,7 @@ ${txt}
 » ❌ DECLINE FRIEND REQUEST
 » 🆔 রিকুয়েস্ট ডিলিট করতে UID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -403,7 +403,7 @@ ${txt}
 » 🚶 UNFRIEND UID
 » 🆔 আনফ্রেন্ড করতে ইউজার UID লিখে Reply দিন।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -420,7 +420,7 @@ ${txt}
 » 📤 SEND MESSAGE VIA UID
 » 💬 UID এবং মেসেজ লিখুন (ফরম্যাট: UID | মেসেজ)
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -437,7 +437,7 @@ ${txt}
 » 💻 NOTE CODE
 » 📝 এখানে আপনার নোট/কোড লিখে Reply দিলে তা সেভ হবে।
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`, threadID, (err, info) => {
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`, threadID, (err, info) => {
           global.GoatBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             messageID: info.messageID,
@@ -455,7 +455,7 @@ ${txt}
 » ⚠️ বট অ্যাকাউন্টটি সফলভাবে 
 » 🔐 লগআউট করা হচ্ছে...
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return setTimeout(() => api.logout(), 2000);
       }
     }
@@ -469,14 +469,14 @@ ${txt}
 » ❌ BIO UPDATE FAILED
 » ☠️ Bio পরিবর্তন করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » 🎉 BIO UPDATED
 » 📝 Bio সফলভাবে আপডেট করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -488,14 +488,14 @@ ${txt}
 » ❌ NICKNAME CHANGE FAILED
 » ☠️ Nickname পরিবর্তন করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » 🎉 NICKNAME CHANGED
 » 🏷️ Nickname সফলভাবে পরিবর্তন করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -507,7 +507,7 @@ ${txt}
 » ⚠️ INVALID INPUT
 » 📸 অনুগ্রহ করে ছবির লিঙ্ক অথবা পিকচার দিন!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
 
       try {
         const stream = (await axios.get(url, { responseType: "stream" })).data;
@@ -518,14 +518,14 @@ ${txt}
 » ❌ AVATAR FAILED
 » ☠️ Avatar পরিবর্তন করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
           return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » 🎉 AVATAR UPDATED
 » 🎀 Avatar সফলভাবে আপডেট করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         });
       } catch (e) {
         return sendMsg(
@@ -534,7 +534,7 @@ ${txt}
 » ❌ DOWNLOAD ERROR
 » ☠️ ছবি ডাউনলোড করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       }
     }
 
@@ -547,7 +547,7 @@ ${txt}
 » 🎉 AVATAR SHIELD
 » 🛡️ Shield স্ট্যাটাস আপডেট করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -559,14 +559,14 @@ ${txt}
 » ❌ BLOCK FAILED
 » ☠️ ইউজার ব্লক করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » ✅ USER BLOCKED
 » 🔕 ইউজার সফলভাবে ব্লক করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -578,14 +578,14 @@ ${txt}
 » ❌ UNBLOCK FAILED
 » ☠️ ইউজার আনব্লক করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » ✅ USER UNBLOCKED
 » 🔔 ইউজার সফলভাবে আনব্লক করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -618,14 +618,14 @@ ${txt}
 » ❌ POST FAILED
 » ☠️ পোস্ট তৈরি করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » 🎉 POST CREATED
 » 🎀 পোস্ট সফলভাবে তৈরি হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -637,7 +637,7 @@ ${txt}
 » ⚠️ INVALID FORMAT
 » 📌 ফরম্যাট অনুসরণ করুন: PostID | কমেন্ট
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
 
       api.setMessageReaction("💬", postID, (err) => {
         return sendMsg(
@@ -646,7 +646,7 @@ ${txt}
 » 🎉 COMMENT SUBMITTED
 » 💬 কমেন্ট প্রসেস করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -662,7 +662,7 @@ ${txt}
 » 🎉 REACTION DROPPED
 » 💖 রিয়েকশন প্রদান করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -674,7 +674,7 @@ ${txt}
 » ✅ FRIEND REQUEST SENT
 » 👥 ফ্রেন্ড রিকুয়েস্ট পাঠানো হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -686,7 +686,7 @@ ${txt}
 » ✅ REQUEST ACCEPTED
 » 🎉 ফ্রেন্ড রিকুয়েস্ট একসেপ্ট করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -698,7 +698,7 @@ ${txt}
 » ❌ REQUEST DECLINED
 » 🗑️ ফ্রেন্ড রিকুয়েস্ট রিমুভ করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -710,14 +710,14 @@ ${txt}
 » ❌ UNFRIEND FAILED
 » ☠️ আনফ্রেন্ড করতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » 🎉 UNFRIENDED SUCCESS
 » 🚶 ইউজারকে আনফ্রেন্ড করা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -729,7 +729,7 @@ ${txt}
 » ⚠️ INVALID FORMAT
 » 📌 ফরম্যাট অনুসরণ করুন: UID | মেসেজ
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
 
       api.sendMessage(msgText, targetUID, (err) => {
         if (err) return sendMsg(
@@ -738,14 +738,14 @@ ${txt}
 » ❌ SEND FAILED
 » ☠️ মেসেজ পাঠাতে সমস্যা হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
         return sendMsg(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » ✅ MESSAGE SENT
 » 📤 মেসেজ সফলভাবে পাঠানো হয়েছে!
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
       });
     }
 
@@ -757,7 +757,7 @@ ${txt}
 » 💻 আপনার তথ্যটি সফলভাবে সংরক্ষিত হয়েছে:
 ${body}
 ───────────────
-» 🧚‍♀️ ‿NIJHUM CHATBOT`);
+» 🧚‍♀️ ‿𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍`);
     }
   }
 };
