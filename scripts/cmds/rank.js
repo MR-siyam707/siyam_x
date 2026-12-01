@@ -278,7 +278,7 @@ module.exports = {
 			ctx.shadowBlur = 0;
 			ctx.font = "bold 20px sans-serif";
 			ctx.fillStyle = "#ffee32";
-			ctx.fillText(`${role} * NIJHUM BOT NETWORK`, 700, 360);
+			ctx.fillText(`${role} * 𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍 NETWORK`, 700, 360);
 			ctx.restore();
 
 			const metrics = [
