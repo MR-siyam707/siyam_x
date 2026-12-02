@@ -8,11 +8,11 @@ const DESIGN = {
     owner: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     developer: "𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍",
 
-    botName: "[ , ]𝐍𝐈𝐉𝐇𝐔𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓",
-    project: "𝐍𝐔-𝟒𝟎𝟒-𝐁𝐎𝐓",
+    botName: "[ , ]𝐒𝐈𝐘𝐀𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓",
+    project: "𝐒𝐈𝐘𝐀𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓",
     framework: "𝐆𝐎𝐀𝐓𝐁𝐎𝐓 𝐕𝟐",
 
-    fca: "𝐍𝐈𝐉𝐇𝐔𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓",
+    fca: "𝐒𝐈𝐘𝐀𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓",
     fcaLibrary: "𝐖𝐒𝟑-𝐅𝐂𝐀",
 
     prefix: ",",
@@ -23,7 +23,7 @@ const DESIGN = {
 
     developerType: "𝐅𝐑𝐎𝐍𝐓𝐄𝐍𝐃 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐄𝐑",
 
-    github: "https://github.com/siyamxpro/siyamxpro.git",
+    github: "https://github.com/siyam-xpromex/siyam_x",
     whatsapp: "https://wa.me/8801789138157",
     phone: "+8801789138157",
 

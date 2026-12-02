@@ -1,7 +1,7 @@
 {
-  "name": "goat-bot-v2",
+  "name": "siyam-chat-bot",
   "version": "1.5.35",
-  "description": "GoatBot Messenger Automation",
+  "description": "SIYAM Messenger Chat Bot based on GoatBot",
   "main": "index.js",
   "engines": {
     "node": ">=20.0.0",
@@ -58,6 +58,6 @@
     "websocket-stream": "^5.5.2",
     "@bruxa/stfca": "1.2.31"
   },
-  "author": "siyam",
+  "author": "SIYAM HASAN",
   "license": "MIT"
 }

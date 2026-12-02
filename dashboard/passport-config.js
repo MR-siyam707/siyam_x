@@ -1,4 +1,5 @@
-const localStrategy = require('passport-local').Strategy;
+
+const LocalStrategy = require("passport-local").Strategy;
 
 module.exports = function (Passport, db, bcrypt) {
 	Passport.serializeUser((user, done) => {
@@ -6,29 +7,58 @@ module.exports = function (Passport, db, bcrypt) {
 	});
 
 	Passport.deserializeUser(async (email, done) => {
-		const user = await db.get(email);
-		done(null, user);
+		try {
+			const user = await db.get(email);
+
+			if (!user)
+				return done(null, false);
+
+			done(null, user);
+		}
+		catch (err) {
+			done(err);
+		}
 	});
 
-	Passport.use(new localStrategy({
+	Passport.use(new LocalStrategy({
 		usernameField: "username",
 		passwordField: "password",
 		passReqToCallback: true
 	}, async function (req, email, password, done) {
-		const user = await db.get(email);
-		if (!user)
-			return done(null, false, { message: "Email không tồn tại" });
+		try {
+			if (!email || !password)
+				return done(null, false, {
+					message: "Email এবং password দিতে হবে"
+				});
 
-		const isMatch = await bcrypt.compare(password, user.password);
-		if (!isMatch)
-			return done(null, false, { message: "Địa chỉ email hoặc mật khẩu không đúng" });
+			const user = await db.get(email);
 
-		const remeber = req.body.remeber;
-		if (remeber)
-			req.session.cookie.maxAge = 30 * 24 * 60 * 60 * 1000; // 30 days
-		else
-			req.session.cookie.expires = false;
+			if (!user)
+				return done(null, false, {
+					message: "Email không tồn tại"
+				});
 
-		return done(null, user);
+			if (!user.password)
+				return done(null, false, {
+					message: "Địa chỉ email hoặc mật khẩu không đúng"
+				});
+
+			const isMatch = await bcrypt.compare(password, user.password);
+
+			if (!isMatch)
+				return done(null, false, {
+					message: "Địa chỉ email hoặc mật khẩu không đúng"
+				});
+
+			if (req.body.remeber)
+				req.session.cookie.maxAge = 30 * 24 * 60 * 60 * 1000;
+			else
+				req.session.cookie.maxAge = 7 * 24 * 60 * 60 * 1000;
+
+			return done(null, user);
+		}
+		catch (err) {
+			return done(err);
+		}
 	}));
 };

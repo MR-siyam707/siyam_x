@@ -238,7 +238,7 @@ module.exports = {
       ctx.shadowBlur = 0;
       ctx.fillStyle = "#888888";
       ctx.font = "16px sans-serif";
-      ctx.fillText("─── 👑 OWNER: SIYAM-HASAN  |  🧚‍♀️ NIJHUM CHATBOT ───", width / 2, 455);
+      ctx.fillText("─── 👑 OWNER: SIYAM-HASAN  |  🧚‍♀️ 𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍 ───", width / 2, 455);
 
       // ফাইল সেভ ও সেন্ড
       const imgPath = path.join(__dirname, "cache", `love_hd_${id1}_${id2}.png`);

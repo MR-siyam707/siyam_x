@@ -1,159 +1,369 @@
-<!-- Credits: https://codepen.io/jkantner/pen/aPLWJm -->
-
+<!-- 404 Page | Enhanced Neon Design -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Page Not Found</title>
-</head>
+  <title>404 | Page Not Found</title>
 
-<body>
   <style>
     * {
-      border: 0;
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050816;
+      --cyan: #00f7ff;
+      --purple: #9d4edd;
+      --pink: #ff00c8;
+      --white: #ffffff;
     }
 
     body {
-      background: currentColor;
-    }
-
-    /* I. Containers */
-    figure {
-      font-size: 6px;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 64em;
-    }
-
-    figcaption {
-      color: #fff;
+      min-height: 100vh;
       display: flex;
-      align-content: space-between;
-      flex-wrap: wrap;
-      height: 17em;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+      font-family: Arial, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 20% 20%, #13214b 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #32104c 0%, transparent 40%),
+        var(--bg);
+      overflow-x: hidden;
+      position: relative;
     }
 
-    figcaption span:before,
-    .sad-mac:before {
+    body::before {
       content: "";
-      display: block;
-      width: 1em;
-      height: 1em;
-      transform: translate(-1em, -1em);
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: var(--cyan);
+      filter: blur(180px);
+      opacity: 0.12;
+      top: -150px;
+      left: -150px;
+      pointer-events: none;
     }
 
-    figcaption span {
+    body::after {
+      content: "";
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: var(--pink);
+      filter: blur(180px);
+      opacity: 0.12;
+      bottom: -150px;
+      right: -150px;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+      padding: 40px 25px;
+      border: 1px solid rgba(0, 247, 255, 0.18);
+      border-radius: 25px;
+      background: rgba(13, 18, 40, 0.72);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow:
+        0 0 35px rgba(0, 247, 255, 0.08),
+        0 0 60px rgba(157, 78, 221, 0.08);
+      animation: fadeIn 1s ease;
+    }
+
+    .badge {
       display: inline-block;
-      margin: 0 2em;
-      width: 4em;
-      height: 6em;
+      padding: 8px 18px;
+      border: 1px solid rgba(0, 247, 255, 0.4);
+      border-radius: 50px;
+      color: var(--cyan);
+      font-size: 12px;
+      letter-spacing: 3px;
+      background: rgba(0, 247, 255, 0.06);
+      box-shadow: 0 0 15px rgba(0, 247, 255, 0.1);
+      margin-bottom: 25px;
     }
 
-    .sr-text {
-      overflow: hidden;
+    .error-number {
+      font-size: clamp(70px, 18vw, 130px);
+      font-weight: 900;
+      letter-spacing: 10px;
+      line-height: 1;
+      background: linear-gradient(
+        90deg,
+        #00f7ff,
+        #a855f7,
+        #ff00c8,
+        #00f7ff
+      );
+      background-size: 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradient 5s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(0, 247, 255, 0.2));
+    }
+
+    .mac {
+      position: relative;
+      width: 110px;
+      height: 125px;
+      margin: 30px auto;
+      background: linear-gradient(145deg, #ffffff, #b8c7d9);
+      border-radius: 12px 12px 5px 5px;
+      box-shadow:
+        0 0 20px rgba(0, 247, 255, 0.5),
+        0 0 50px rgba(157, 78, 221, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .mac::before {
+      content: "";
       position: absolute;
-      width: 0;
-      height: 0;
+      inset: 10px;
+      background: #10172a;
+      border-radius: 5px;
     }
 
-    /* II. Sprites */
-    /* 1. Sad Mac */
-    .sad-mac {
-      background: #fff;
-      margin: 0 auto 7em auto;
-      width: 23em;
-      height: 30em;
+    .mac::after {
+      content: "☹";
+      position: absolute;
+      top: 35px;
+      left: 0;
+      width: 100%;
+      color: #00f7ff;
+      font-size: 42px;
+      text-align: center;
+      text-shadow: 0 0 15px #00f7ff;
     }
 
-    .sad-mac:before {
-      box-shadow: 1em 1em, 23em 1em, 4em 3em, 5em 3em, 6em 3em, 7em 3em, 8em 3em, 9em 3em, 10em 3em, 11em 3em, 12em 3em, 13em 3em, 14em 3em, 15em 3em, 16em 3em, 17em 3em, 18em 3em, 19em 3em, 20em 3em, 3em 4em, 21em 4em, 3em 5em, 21em 5em, 3em 6em, 7em 6em, 9em 6em, 15em 6em, 17em 6em, 21em 6em, 3em 7em, 8em 7em, 16em 7em, 21em 7em, 3em 8em, 7em 8em, 9em 8em, 15em 8em, 17em 8em, 21em 8em, 3em 9em, 21em 9em, 3em 10em, 10em 10em, 13em 10em, 21em 10em, 3em 11em, 11em 11em, 12em 11em, 21em 11em, 3em 12em, 21em 12em, 3em 13em, 10em 13em, 11em 13em, 12em 13em, 13em 13em, 14em 13em, 21em 13em, 3em 14em, 9em 14em, 15em 14em, 16em 14em, 21em 14em, 3em 15em, 17em 15em, 21em 15em, 3em 16em, 21em 16em, 4em 17em, 5em 17em, 6em 17em, 7em 17em, 8em 17em, 9em 17em, 10em 17em, 11em 17em, 12em 17em, 13em 17em, 14em 17em, 15em 17em, 16em 17em, 17em 17em, 18em 17em, 19em 17em, 20em 17em, 3em 22em, 4em 22em, 5em 22em, 14em 22em, 15em 22em, 16em 22em, 17em 22em, 18em 22em, 19em 22em, 20em 22em, 1em 27em, 2em 27em, 3em 27em, 4em 27em, 5em 27em, 6em 27em, 7em 27em, 8em 27em, 9em 27em, 10em 27em, 11em 27em, 12em 27em, 13em 27em, 14em 27em, 15em 27em, 16em 27em, 17em 27em, 18em 27em, 19em 27em, 20em 27em, 21em 27em, 22em 27em, 23em 27em, 1em 28em, 23em 28em, 1em 29em, 23em 29em, 1em 30em, 23em 30em;
+    .mac-base {
+      width: 140px;
+      height: 12px;
+      margin: -1px auto 0;
+      background: linear-gradient(90deg, #9d4edd, #00f7ff);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 0 20px rgba(0, 247, 255, 0.5);
     }
 
-    /* 2. Letters */
-    ._0:before {
-      box-shadow: 2em 1em, 3em 1em, 1em 2em, 1em 3em, 1em 4em, 1em 5em, 4em 2em, 4em 3em, 4em 4em, 4em 5em, 2em 4em, 3em 3em, 2em 6em, 3em 6em;
+    h1 {
+      font-size: 26px;
+      margin: 25px 0 12px;
+      color: #fff;
     }
 
-    ._4:before {
-      box-shadow: 1em 1em, 1em 2em, 1em 3em, 1em 4em, 4em 1em, 4em 2em, 4em 3em, 4em 4em, 2em 4em, 3em 4em, 4em 5em, 4em 6em;
+    .description {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #aab5d0;
+      margin-bottom: 25px;
     }
 
-    .d:before {
-      box-shadow: 1em 1em, 2em 1em, 3em 1em, 1em 2em, 4em 2em, 1em 3em, 4em 3em, 1em 4em, 4em 4em, 1em 5em, 4em 5em, 1em 6em, 2em 6em, 3em 6em;
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
     }
 
-    .e:before {
-      box-shadow: 1em 1em, 2em 1em, 3em 1em, 4em 1em, 1em 2em, 1em 3em, 2em 3em, 3em 3em, 1em 4em, 1em 5em, 1em 6em, 2em 6em, 3em 6em, 4em 6em;
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 23px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.3s ease;
     }
 
-    .f:before {
-      box-shadow: 1em 1em, 2em 1em, 3em 1em, 4em 1em, 1em 2em, 1em 3em, 2em 3em, 3em 3em, 1em 4em, 1em 5em, 1em 6em;
+    .btn-home {
+      color: #050816;
+      background: linear-gradient(90deg, #00f7ff, #9d4edd);
+      box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
     }
 
-    .n:before {
-      box-shadow: 1em 1em, 1em 2em, 1em 3em, 1em 4em, 1em 5em, 1em 6em, 4em 1em, 4em 2em, 4em 3em, 4em 4em, 4em 5em, 4em 6em, 2em 3em, 3em 4em;
+    .btn-github {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .o:before {
-      box-shadow: 2em 1em, 3em 1em, 1em 2em, 1em 3em, 1em 4em, 1em 5em, 4em 2em, 4em 3em, 4em 4em, 4em 5em, 2em 6em, 3em 6em;
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 247, 255, 0.3);
     }
 
-    .r:before {
-      box-shadow: 1em 1em, 2em 1em, 3em 1em, 4em 2em, 1em 2em, 1em 3em, 1em 4em, 2em 3em, 3em 3em, 1em 5em, 1em 6em, 4em 4em, 4em 5em, 4em 6em;
+    .developer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      margin-top: 10px;
     }
 
-    .t:before {
-      box-shadow: 1em 1em, 2em 1em, 3em 1em, 2em 2em, 2em 3em, 2em 4em, 2em 5em, 2em 6em;
+    .developer-label {
+      color: #8995b5;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
     }
 
-    .u:before {
-      box-shadow: 1em 1em, 1em 2em, 1em 3em, 1em 4em, 1em 5em, 4em 1em, 4em 2em, 4em 3em, 4em 4em, 4em 5em, 2em 6em, 3em 6em;
+    .developer-name {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #00f7ff, #ff00c8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(0, 247, 255, 0.1);
     }
 
-    /* III. Responsiveness */
-    /* This cannot be smoothly done using viewport units; sprite pixels will look divided when font size is a floating point. */
-    @media screen and (min-width: 720px) {
-      figure {
-        font-size: 7px;
+    .developer-info {
+      color: #aab5d0;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      font-size: 10px;
+      color: #67718d;
+      letter-spacing: 2px;
+      margin-top: 25px;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
       }
     }
 
-    @media screen and (min-width: 1440px) {
-      figure {
-        font-size: 8px;
+    @keyframes gradient {
+      0% {
+        background-position: 0%;
+      }
+      100% {
+        background-position: 300%;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 18px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .description {
+        font-size: 13px;
+      }
+
+      .developer-name {
+        font-size: 21px;
+      }
+
+      .btn {
+        padding: 11px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
-  <figure>
-    <div class="sad-mac"></div>
-    <figcaption>
-      <span class="sr-text">Error 404: Not Found</span>
-      <span class="e"></span>
-      <span class="r"></span>
-      <span class="r"></span>
-      <span class="o"></span>
-      <span class="r"></span>
-      <span class="_4"></span>
-      <span class="_0"></span>
-      <span class="_4"></span>
-      <span class="n"></span>
-      <span class="o"></span>
-      <span class="t"></span>
-      <span class="f"></span>
-      <span class="o"></span>
-      <span class="u"></span>
-      <span class="n"></span>
-      <span class="d"></span>
-    </figcaption>
-  </figure>
-</body>
+</head>
 
+<body>
+
+  <main class="container">
+
+    <div class="badge">SYSTEM ERROR</div>
+
+    <div class="error-number">404</div>
+
+    <div class="mac"></div>
+    <div class="mac-base"></div>
+
+    <h1>Page Not Found</h1>
+
+    <p class="description">
+      Oops! The page you are looking for doesn't exist,
+      has been moved, or is temporarily unavailable.
+      <br>
+      Please check the URL or return to the homepage.
+    </p>
+
+    <div class="buttons">
+      <a href="/" class="btn btn-home">⌂ &nbsp; Back to Home</a>
+
+      <a href="https://github.com/siyam-xpromex/siyam_x"
+         class="btn btn-github"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub Repository
+      </a>
+    </div>
+
+    <section class="developer">
+
+      <div class="developer-label">MAIN DEVELOPER</div>
+
+      <div class="developer-name">SIYAM X</div>
+
+      <div class="developer-info">
+        Developer &amp; Project Creator
+        <br>
+        GoatBot V2
+      </div>
+
+      <div class="buttons" style="margin-top: 18px; margin-bottom: 0;">
+        <a href="https://github.com/siyam-xpromex"
+           class="btn btn-github"
+           target="_blank"
+           rel="noopener noreferrer">
+          ↗ Developer GitHub
+        </a>
+      </div>
+
+    </section>
+
+    <div class="footer">
+      &copy; SIYAM X &nbsp;|&nbsp; GOATBOT V2
+    </div>
+
+  </main>
+
+</body>
 </html>

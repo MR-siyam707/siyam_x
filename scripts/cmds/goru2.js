@@ -16,7 +16,7 @@ module.exports = {
   },
 
 /* --- [ 🔐 INTERNAL_SECURE_METADATA ] ---
- * 🤖 BOT NAME: NIJHUM BOT
+ * 🤖 BOT NAME: 𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍 BOT
  * 👤 OWNER: SIYAM HASAN 
  * --------------------------------------- */
 

@@ -299,7 +299,7 @@ async function executeStyle1({ api, message, event }) {
 		ctx.stroke();
 
 		const botInfo = [
-			{ label: "Bot Name", val: "NIJHUM CHATBOT" },
+			{ label: "Bot Name", val: "𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍" },
 			{ label: "Status", val: "ONLINE", isOnline: true },
 			{ label: "Node Version", val: process.version || "v20.11.0" },
 			{ label: "Platform", val: (process.platform || "LINUX").toUpperCase() },
@@ -725,7 +725,7 @@ async function executeStyle2({ api, message, event }) {
 		ctx.textAlign = "right";
 		ctx.font = "bold 14px Arial";
 		ctx.fillStyle = "#c4b5fd";
-		ctx.fillText("NIJHUM CHATBOT", 890, 530);
+		ctx.fillText("𝐒𝐈𝐘𝐀𝐌 𝐇𝐀𝐒𝐀𝐍", 890, 530);
 		ctx.font = "12px Arial";
 		ctx.fillStyle = "#7c3aed";
 		ctx.fillText("Premium Real-time Card", 890, 555);
