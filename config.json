@@ -14,9 +14,9 @@
   "language": "en",
   "notesLanguage": "change language using ISO 639-1 code",
 
-  "nickNameBot": "[ , ]𝐒𝐈𝐘𝐀𝐌-𝐂𝐇𝐀𝐓-𝐁𝐎𝐓",
+  "nickNameBot": "AYRA",
 
-  "prefix": ",",
+  "prefix": "/",
 
   "adminOnly": {
     "enable": false,
@@ -24,14 +24,14 @@
   },
 
   "adminBot": [
-    "61581122684103",
-    "61596102516084",
-    "61596471506130"
+    "61587358034655",
+    "61587358034655",
+    ""
     ],
 
   "security": {
     "enableOwnerLock": true,
-    "ownerUID": "61581122684103",
+    "ownerUID": "61587358034655",
     "ownerIndex": 0,
     "notes": "Do not change adminBot[0], bot will stop if modified"
   },
@@ -44,11 +44,11 @@
   },
 
   "whiteListMode": {
-    "enable": true,
+    "enable": false,
     "whiteListIds": [
       "61581122684103",
-      "61596102516084",
-     "61596471506130"
+      "61587358034655",
+     ""
     ],
     "notes": "If enabled, only IDs in whiteListIds can use the bot."
   },
@@ -182,4 +182,4 @@
     "autoReconnect": false,
     "notes": "Docs: https://github.com/ntkhang03/fb-chat-api/blob/master/DOCS.md#apisetoptionsoptions"
   }
-  }
+}
