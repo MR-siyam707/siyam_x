@@ -4,10 +4,56 @@ const fs = require("fs");
 const path = require("path");
 const { execFile } = require("child_process");
 const { promisify } = require("util");
-const { downloadVideo } = require("sagor-video-downloader");
 
 const execFileAsync = promisify(execFile);
 const CACHE_DIR = path.join(__dirname, "cache");
+
+async function downloadVideo(videoUrl) {
+    if (!fs.existsSync(CACHE_DIR)) {
+        fs.mkdirSync(CACHE_DIR, { recursive: true });
+    }
+
+    const uniqueName = `video_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+    const outputTemplate = path.join(CACHE_DIR, `${uniqueName}.%(ext)s`);
+
+    const result = await execFileAsync(
+        "yt-dlp",
+        [
+            "--no-playlist",
+            "--no-warnings",
+            "--no-progress",
+            "--format", "bv*+ba/b",
+            "--merge-output-format", "mp4",
+            "--print", "after_move:filepath",
+            "--output", outputTemplate,
+            videoUrl
+        ],
+        {
+            timeout: 300000,
+            maxBuffer: 20 * 1024 * 1024
+        }
+    );
+
+    const outputLines = (result.stdout || "")
+        .trim()
+        .split(/\r?\n/)
+        .filter(Boolean);
+
+    const filePath = outputLines[outputLines.length - 1];
+
+    if (!filePath || !fs.existsSync(filePath)) {
+        throw new Error("yt-dlp download completed but output file was not found.");
+    }
+
+    const stats = fs.statSync(filePath);
+
+    if (stats.size < 1024) {
+        fs.unlinkSync(filePath);
+        throw new Error("Downloaded video is corrupted or too small.");
+    }
+
+    return filePath;
+}
 
 function extractApiErrorMessage(err) {
     const raw = err.response?.data;
@@ -17,79 +63,20 @@ function extractApiErrorMessage(err) {
         if (raw.message) return raw.message;
     }
 
+    if (raw) {
+        try {
+            const text = Buffer.isBuffer(raw)
+                ? raw.toString("utf-8")
+                : String(raw);
+
+            const parsed = JSON.parse(text);
+
+            if (parsed?.error) return parsed.error;
+            if (parsed?.message) return parsed.message;
+        } catch (_) {}
+    }
+
     return err.message || "Unknown error";
-}
-
-function tempFilePath() {
-    if (!fs.existsSync(CACHE_DIR)) {
-        fs.mkdirSync(CACHE_DIR, { recursive: true });
-    }
-
-    return path.join(
-        CACHE_DIR,
-        `video_${Date.now()}_${Math.floor(Math.random() * 1e6)}.mp4`
-    );
-}
-
-async function downloadWithYtDlp(url) {
-    const file = tempFilePath();
-
-    try {
-        await execFileAsync(
-            "yt-dlp",
-            [
-                "--no-playlist",
-                "--no-warnings",
-                "--no-progress",
-                "-f",
-                "best[ext=mp4]/best",
-                "--merge-output-format",
-                "mp4",
-                "-o",
-                file,
-                url
-            ],
-            { timeout: 300000, maxBuffer: 10 * 1024 * 1024 }
-        );
-
-        if (!fs.existsSync(file) || fs.statSync(file).size < 1024) {
-            throw new Error("yt-dlp returned an invalid video file.");
-        }
-
-        return file;
-    } catch (err) {
-        if (fs.existsSync(file)) fs.unlinkSync(file);
-        throw err;
-    }
-}
-
-async function downloadWithFallback(url) {
-    const errors = [];
-
-    try {
-        const file = await downloadWithYtDlp(url);
-        return { filePath: file, title: null };
-    } catch (err) {
-        errors.push(`yt-dlp: ${err.message}`);
-        console.error("[YT-DLP FAILED]", err.message);
-    }
-
-    try {
-        const result = await downloadVideo(url);
-
-        if (result?.filePath && fs.existsSync(result.filePath)) {
-            if (fs.statSync(result.filePath).size >= 1024) {
-                return result;
-            }
-        }
-
-        throw new Error("Fallback downloader returned no valid file.");
-    } catch (err) {
-        errors.push(`sagor-video-downloader: ${err.message}`);
-        console.error("[SAGOR DOWNLOADER FAILED]", err.message);
-    }
-
-    throw new Error(errors.join(" | "));
 }
 
 async function sendWithRetry(message, msg, retries = 2) {
@@ -115,14 +102,12 @@ module.exports = {
     config: {
         name: "video",
         aliases: ["videos", "ytvideo"],
-        version: "2.2.3",
+        version: "2.3.0",
         author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
         countDown: 5,
         role: 0,
         shortDescription: { en: "Search and download a YouTube video" },
-        longDescription: {
-            en: "Search and download the top matching YouTube video automatically."
-        },
+        longDescription: { en: "Search and download the top matching YouTube video automatically." },
         category: "media",
         guide: { en: "{pn} <video name>" }
     },
@@ -149,9 +134,9 @@ module.exports = {
             );
 
             const search = await yts(query);
-            const video = search.videos?.[0];
+            const videos = search.videos?.slice(0, 5) || [];
 
-            if (!video) {
+            if (!videos.length) {
                 if (tempMsg?.messageID) {
                     await api.unsendMessage(tempMsg.messageID).catch(() => {});
                 }
@@ -174,27 +159,48 @@ module.exports = {
             tempMsg = await message.reply(
                 `🎬 𝐕𝐈𝐃𝐄𝐎 𝐅𝐎𝐔𝐍𝐃
 ━━━━━━━━━━━━━━━
-📖 𝐓𝐢𝐭𝐋𝐄: ${infoTitleFallback(video.title)}
+📖 𝐓𝐢𝐭𝐋𝐄: ${infoTitleFallback(videos[0].title)}
 ⬇️ 𝐃𝐨𝐰𝐧𝐋𝐎𝐚𝐝𝐧𝐠...`
             );
 
-            const info = await downloadWithFallback(video.url);
-            file = info.filePath;
+            const errors = [];
+            let selectedVideo = null;
 
-            if (!file || !fs.existsSync(file)) {
-                throw new Error("Downloaded video file not found.");
+            // Try up to 5 YouTube search results
+            for (const video of videos) {
+                try {
+                    console.log("[VIDEO] Trying:", video.url);
+
+                    file = await downloadVideo(video.url);
+                    selectedVideo = video;
+
+                    console.log("[VIDEO] Download successful:", video.url);
+                    break;
+
+                } catch (err) {
+                    errors.push(`${video.url}: ${err.message || err}`);
+
+                    console.error(
+                        "[VIDEO DOWNLOAD ATTEMPT FAILED]:",
+                        video.url,
+                        err.message || err
+                    );
+
+                    file = null;
+                }
             }
 
-            const stats = fs.statSync(file);
-
-            if (stats.size < 1024) {
-                throw new Error("Downloaded video file too small or corrupted.");
+            if (!file || !selectedVideo) {
+                throw new Error(
+                    "All 5 search results failed. " +
+                    (errors[errors.length - 1] || "Unknown download error.")
+                );
             }
 
-            const title = info.title || video.title || "Unknown";
+            const title = selectedVideo.title || "Unknown";
             const duration =
-                video.timestamp ||
-                video.duration?.timestamp ||
+                selectedVideo.timestamp ||
+                selectedVideo.duration?.timestamp ||
                 "N/A";
 
             await sendWithRetry(message, {
@@ -236,7 +242,9 @@ module.exports = {
         } finally {
             if (file && fs.existsSync(file)) {
                 fs.unlink(file, err => {
-                    if (err) console.error("[VIDEO CLEANUP ERROR]:", err);
+                    if (err) {
+                        console.error("[VIDEO CLEANUP ERROR]:", err);
+                    }
                 });
             }
         }
