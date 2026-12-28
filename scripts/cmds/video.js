@@ -56,16 +56,12 @@ module.exports = {
         author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
         countDown: 5,
         role: 0,
-        shortDescription: {
-            en: "Search and download a YouTube video"
-        },
+        shortDescription: { en: "Search and download a YouTube video" },
         longDescription: {
             en: "Search and download the top matching YouTube video automatically."
         },
         category: "media",
-        guide: {
-            en: "{pn} <video name>"
-        }
+        guide: { en: "{pn} <video name>" }
     },
 
     onStart: async function ({ message, args, event, api }) {
@@ -73,9 +69,7 @@ module.exports = {
 
         if (!query) {
             api.setMessageReaction("❌", event.messageID);
-            return message.reply(
-                `❌ Please provide a video name.\n📌 Example: video Let Me Love You`
-            );
+            return message.reply(`❌ Please provide a video name.\n📌 Example: video Let Me Love You`);
         }
 
         api.setMessageReaction("🔍", event.messageID);
@@ -92,9 +86,9 @@ module.exports = {
             );
 
             const search = await yts(query);
-            const video = search.videos?.[0];
+            const videos = search.videos?.slice(0, 5) || [];
 
-            if (!video) {
+            if (!videos.length) {
                 if (tempMsg?.messageID) {
                     await api.unsendMessage(tempMsg.messageID).catch(() => {});
                 }
@@ -117,29 +111,66 @@ module.exports = {
             tempMsg = await message.reply(
                 `🎬 𝐕𝐈𝐃𝐄𝐎 𝐅𝐎𝐔𝐍𝐃
 ━━━━━━━━━━━━━━━
-📖 𝐓𝐢𝐭𝐋𝐄: ${infoTitleFallback(video.title)}
+📖 𝐓𝐢𝐭𝐋𝐄: ${infoTitleFallback(videos[0].title)}
 ⬇️ 𝐃𝐨𝐰𝐧𝐋𝐎𝐚𝐝𝐧𝐠...`
             );
 
-            // Download using the same API as Autolink.js
-            const info = await downloadVideo(video.url);
+            if (!fs.existsSync(CACHE_DIR)) {
+                fs.mkdirSync(CACHE_DIR, { recursive: true });
+            }
 
-            file = info.filePath;
+            let info = null;
+            let selectedVideo = null;
+            const errors = [];
 
-            if (!file || !fs.existsSync(file)) {
-                throw new Error("Downloaded video file not found.");
+            // Try up to 5 search results
+            for (const video of videos) {
+                try {
+                    console.log("[VIDEO] Trying:", video.url);
+
+                    const result = await downloadVideo(video.url);
+
+                    if (!result?.filePath || !fs.existsSync(result.filePath)) {
+                        throw new Error("Downloader did not return a valid filePath.");
+                    }
+
+                    info = result;
+                    selectedVideo = video;
+                    file = result.filePath;
+
+                    console.log("[VIDEO] Download successful:", video.url);
+                    break;
+
+                } catch (err) {
+                    errors.push(
+                        `${video.url}: ${err.message || err}`
+                    );
+
+                    console.error(
+                        "[VIDEO RESULT FAILED]:",
+                        video.url,
+                        err.message || err
+                    );
+                }
+            }
+
+            if (!info || !file) {
+                throw new Error(
+                    "All 5 search results failed. Last error: " +
+                    (errors[errors.length - 1] || "Unknown downloader error")
+                );
             }
 
             const stats = fs.statSync(file);
 
             if (stats.size < 1024) {
-                throw new Error("Downloaded video file is too small or corrupted.");
+                throw new Error("Downloaded file too small or corrupted.");
             }
 
-            const title = info.title || video.title || "Unknown";
+            const title = info.title || selectedVideo.title || "Unknown";
             const duration =
-                video.timestamp ||
-                video.duration?.timestamp ||
+                selectedVideo.timestamp ||
+                selectedVideo.duration?.timestamp ||
                 "N/A";
 
             await sendWithRetry(message, {
